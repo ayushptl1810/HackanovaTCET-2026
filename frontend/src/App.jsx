@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import Home from "./components/Home";
@@ -12,6 +12,7 @@ import SchemeWizard from "./components/SchemeWizard";
 import GuestResults from "./components/GuestResults";
 import SchemeBrowser from "./components/SchemeBrowser";
 import SchemeDetails from "./components/SchemeDetails";
+import PhoneSimulator from "./components/PhoneSimulator";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(auth.isLoggedIn());
@@ -28,11 +29,6 @@ function App() {
     };
   }, []);
 
-  const handleLogout = useCallback(() => {
-    auth.clear();
-    setIsLoggedIn(false);
-  }, []);
-
   return (
     <LanguageProvider>
     <Router>
@@ -43,6 +39,7 @@ function App() {
         <Route path="/schemes/:id" element={<SchemeDetails />} />
         <Route path="/find" element={<SchemeWizard />} />
         <Route path="/results" element={<GuestResults />} />
+        <Route path="/phone" element={<PhoneSimulator />} />
         <Route
           path="/login"
           element={

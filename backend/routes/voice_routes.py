@@ -4,27 +4,29 @@ import logging
 import os
 import uuid
 from typing import Dict, List
+from urllib.parse import urlparse
 
 import requests
-from fastapi import APIRouter, Request, BackgroundTasks
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import Response, StreamingResponse
 from twilio.twiml.voice_response import Gather, VoiceResponse
 
-from services.scheme_matcher_service import match_schemes_from_json, get_scheme_name, get_scheme_source
+from core.guards import check_rate, voice_guard
+from services.auth_service import (AGE_SLABS, GENDER_MAP, INCOME_SLABS, OCCUPATION_MAP,
+                                   get_profile_slabs, is_registered, login_citizen, register_citizen)
+from services.fuzzy_match import get_top_schemes
 from services.csc_locator_service import get_csc_by_pincode
 from services.sarvam_service import SarvamTTSService
-from services.scheme_matching_service import SchemeMatchingService
 
 logger = logging.getLogger(__name__)
 
-voice_router = APIRouter(prefix="/api/voice", tags=["voice"])
+voice_router = APIRouter(prefix="/api/voice", tags=["voice"], dependencies=[Depends(voice_guard)])
 
 # In-memory session/cache for prototype.
 CALL_STATE: Dict[str, Dict[str, str]] = {}
 AUDIO_CACHE: Dict[str, bytes] = {}
 
-# TODO: Replace with final production website name when available.
-WEBSITE_NAME = "hackanova.in"
+WEBSITE_NAME = os.getenv("WEBSITE_NAME", "Haqq")
 
 LANG_MAP = {
     "1": {
@@ -198,8 +200,42 @@ PROMPTS = {
 }
 
 
+_EXTRA_PROMPTS = {
+    "pin_prompt": {
+        "en-IN": "Enter your security PIN, then press hash.",
+        "hi-IN": "अपना सुरक्षा पिन डालें, फिर हैश दबाएं।",
+        "mr-IN": "आपला सुरक्षा पिन टाका, नंतर हॅश दाबा.",
+        "ta-IN": "உங்கள் பாதுகாப்பு PIN-ஐ உள்ளிட்டு, ஹாஷ் அழுத்தவும்.",
+        "bn-IN": "আপনার সিকিউরিটি পিন দিন, তারপর হ্যাশ চাপুন।",
+    },
+    "pin_fail": {
+        "en-IN": "Incorrect PIN. Please try again.",
+        "hi-IN": "गलत पिन। कृपया पुनः प्रयास करें।",
+        "mr-IN": "चुकीचा पिन. कृपया पुन्हा प्रयत्न करा.",
+        "ta-IN": "தவறான PIN. மீண்டும் முயற்சிக்கவும்.",
+        "bn-IN": "ভুল পিন। আবার চেষ্টা করুন।",
+    },
+    "set_pin": {
+        "en-IN": "To save your details, set a PIN of 4 to 6 digits and press hash. Or hang up.",
+        "hi-IN": "अपनी जानकारी सेव करने के लिए 4 से 6 अंकों का पिन डालें और हैश दबाएं। या फ़ोन काट दें।",
+        "mr-IN": "तुमची माहिती सेव करण्यासाठी 4 ते 6 अंकी पिन टाका आणि हॅश दाबा. किंवा फोन ठेवा.",
+        "ta-IN": "விவரங்களைச் சேமிக்க 4 முதல் 6 இலக்க PIN உள்ளிட்டு ஹாஷ் அழுத்தவும். அல்லது அழைப்பைத் துண்டிக்கவும்.",
+        "bn-IN": "তথ্য সংরক্ষণ করতে 4 থেকে 6 সংখ্যার পিন দিয়ে হ্যাশ চাপুন। অথবা ফোন রেখে দিন।",
+    },
+    "registered_ok": {
+        "en-IN": "Your details are saved. Use this PIN next time.",
+        "hi-IN": "आपकी जानकारी सेव हो गई है। अगली बार यही पिन इस्तेमाल करें।",
+        "mr-IN": "तुमची माहिती सेव झाली आहे. पुढच्या वेळी हाच पिन वापरा.",
+        "ta-IN": "உங்கள் விவரங்கள் சேமிக்கப்பட்டன. அடுத்த முறை இதே PIN-ஐப் பயன்படுத்தவும்.",
+        "bn-IN": "আপনার তথ্য সংরক্ষিত হয়েছে। পরের বার এই পিন ব্যবহার করুন।",
+    },
+}
+PROMPTS.update(_EXTRA_PROMPTS)
+
+
 def _get_call_state(call_sid: str) -> Dict[str, str]:
     if call_sid not in CALL_STATE:
+        _trim(CALL_STATE)
         CALL_STATE[call_sid] = {"language": "en-IN"}
     return CALL_STATE[call_sid]
 
@@ -209,11 +245,18 @@ def _text(lang: str, key: str, **kwargs) -> str:
     return template.format(**kwargs) if kwargs else template
 
 
+def _trim(cache: dict, limit: int = 500) -> None:
+    # ponytail: oldest-first eviction, single process only.
+    while len(cache) >= limit:
+        cache.pop(next(iter(cache)))
+
+
 def _register_audio(text: str, language_code: str) -> str:
     tts = SarvamTTSService()
     audio_bytes = tts.generate_tts_audio(text=text, language=language_code)
     audio_id = str(uuid.uuid4())
 
+    _trim(AUDIO_CACHE)
     if audio_bytes:
         AUDIO_CACHE[audio_id] = audio_bytes
     else:
@@ -223,6 +266,10 @@ def _register_audio(text: str, language_code: str) -> str:
 
 
 def _append_prompt(response: VoiceResponse, request: Request, text: str, language_code: str) -> None:
+    if request.state.simulator:  # the browser reads it aloud; no paid TTS
+        response.say(text, language=language_code)
+        return
+
     audio_id = _register_audio(text=text, language_code=language_code)
     audio_url = request.url_for("voice_audio", audio_id=audio_id)
 
@@ -251,33 +298,23 @@ def _parse_phone_number(from_number: str) -> str:
     return from_number.replace("+", "").strip()
 
 
-def _is_registered_caller(phone_number: str) -> bool:
-    """
-    Check whether the caller already has a stored citizen profile.
+def _xml(response: VoiceResponse) -> Response:
+    return Response(content=str(response), media_type="application/xml")
 
-    Uses the local SQLite-backed auth service. Falls back to an optional
-    external lookup endpoint (CITIZEN_DB_LOOKUP_URL) if configured, for
-    deployments where the citizen DB lives in a separate service.
-    """
-    try:
-        from services.auth_service import is_registered
-        if is_registered(phone_number):
-            return True
-    except Exception as exc:
-        logger.warning("Local caller lookup failed: %s", exc)
 
-    lookup_url = os.getenv("CITIZEN_DB_LOOKUP_URL")
-    if not lookup_url:
-        return False
+def _speak_matches(response, request, slabs: dict, language: str) -> None:
+    """Same eligibility engine as the website."""
+    matches = get_top_schemes(slabs, limit=3)
+    text = (_text(language, "top_matching", names=", ".join(m.name for m in matches))
+            if matches else _text(language, "no_schemes"))
+    _append_prompt(response, request, text, language)
 
-    try:
-        response = requests.get(lookup_url, params={"mobile_number": phone_number}, timeout=8)
-        response.raise_for_status()
-        body = response.json()
-        return bool(body.get("exists", False))
-    except Exception as exc:
-        logger.warning("Caller lookup failed: %s", exc)
-        return False
+
+def _gather_pin(request, route: str, prompt_key: str, language: str) -> Gather:
+    gather = Gather(input="dtmf", finish_on_key="#", timeout=10,
+                    action=str(request.url_for(route)), method="POST")
+    _append_prompt(gather, request, _text(language, prompt_key), language)
+    return gather
 
 
 def _end_line(language: str) -> str:
@@ -359,38 +396,79 @@ async def voice_option_selected(request: Request):
 async def voice_schemes_check(request: Request):
     form = await request.form()
     call_sid = form.get("CallSid", "default")
-    from_number = form.get("From", "")
-
     state = _get_call_state(call_sid)
     language = state.get("language", "en-IN")
+    state["phone"] = _parse_phone_number(form.get("From", ""))
 
-    mobile_number = _parse_phone_number(from_number)
+    response = VoiceResponse()
+    if state["phone"] and is_registered(state["phone"]):
+        response.append(_gather_pin(request, "voice_pin_verify", "pin_prompt", language))
+    else:
+        gather = _build_gather(str(request.url_for("voice_schemes_gender")), digits=1)
+        _append_prompt(gather, request, _text(language, "age_menu"), language)
+        response.append(gather)
+    response.redirect(str(request.url_for("voice_schemes_check")), method="POST")
+    return _xml(response)
+
+
+@voice_router.post("/schemes/pin-verify", name="voice_pin_verify")
+async def voice_pin_verify(request: Request):
+    form = await request.form()
+    state = _get_call_state(form.get("CallSid", "default"))
+    language = state.get("language", "en-IN")
+    phone = state.get("phone", "")
     response = VoiceResponse()
 
-    if _is_registered_caller(mobile_number):
-        matched = SchemeMatchingService.get_matched_schemes(
-            mobile_number=mobile_number, language_code=language
-        )
+    try:  # across calls, so redialling does not reset the guesses
+        # Simulator guesses are counted per visitor, so nobody can lock the demo out.
+        who = request.client.host if request.state.simulator and request.client else ""
+        check_rate("10/hour", "pin", phone, who)
+        allowed = True
+    except HTTPException:
+        allowed = False
 
-        if matched:
-            top_three = matched[:3]
-            names = ", ".join([scheme.get("name", "Unnamed scheme") for scheme in top_three])
-            text = _text(language, "top_matching", names=names)
-        else:
-            text = _text(language, "profile_found_fuzzy_pending")
-
-        _append_prompt(response, request, text, language)
+    if allowed and phone and login_citizen(phone, form.get("Digits", "")):
+        _speak_matches(response, request, get_profile_slabs(phone), language)
         _append_prompt(response, request, _end_line(language), language)
         response.hangup()
-        return Response(content=str(response), media_type="application/xml")
+        return _xml(response)
 
-    # New user flow
-    gather = _build_gather(str(request.url_for("voice_schemes_gender")), digits=1)
-    _append_prompt(gather, request, _text(language, "age_menu"), language)
-    response.append(gather)
-    response.redirect(str(request.url_for("voice_schemes_check")), method="POST")
+    state["pin_attempts"] = str(int(state.get("pin_attempts", "0")) + 1)
+    _append_prompt(response, request, _text(language, "pin_fail"), language)
+    if not allowed or int(state["pin_attempts"]) >= 3:
+        response.hangup()
+    else:
+        response.append(_gather_pin(request, "voice_pin_verify", "pin_prompt", language))
+    return _xml(response)
 
-    return Response(content=str(response), media_type="application/xml")
+
+@voice_router.post("/register/pin", name="voice_register_pin")
+async def voice_register_pin(request: Request):
+    form = await request.form()
+    state = _get_call_state(form.get("CallSid", "default"))
+    language = state.get("language", "en-IN")
+    phone = state.get("phone", "")
+    pin = form.get("Digits", "")
+    response = VoiceResponse()
+
+    if not (phone and pin.isdigit() and 4 <= len(pin) <= 6):
+        response.append(_gather_pin(request, "voice_register_pin", "set_pin", language))
+    else:
+        try:
+            register_citizen(
+                phone=phone, pin=pin,
+                age_choice=state.get("age_choice", ""),
+                gender_choice=state.get("gender_choice", ""),
+                income_choice=state.get("income_choice", ""),
+                occupation_choice=state.get("occupation_choice", ""),
+                preferred_lang=language.split("-")[0],
+            )
+            _append_prompt(response, request, _text(language, "registered_ok"), language)
+        except ValueError:  # already registered; never overwrite from a call
+            pass
+        _append_prompt(response, request, _end_line(language), language)
+        response.hangup()
+    return _xml(response)
 
 
 @voice_router.post("/schemes/gender")
@@ -461,27 +539,18 @@ async def voice_schemes_results(request: Request):
     gender_choice = state.get("gender_choice", "3")
     income_choice = state.get("income_choice", "2")
 
-    # Match against scraped schemes_database.json (falls back to test_delete_data if JSON not yet generated)
-    schemes = match_schemes_from_json(
-        age_range_choice=age_choice,
-        gender_choice=gender_choice,
-        income_choice=income_choice,
-        occupation_choice=occupation_choice,
-        limit=3,
-    )
-
-    if schemes:
-        scheme_names = ", ".join([get_scheme_name(s) for s in schemes])
-        result_text = _text(language, "top_matching", names=scheme_names)
-    else:
-        result_text = _text(language, "no_schemes")
-
     response = VoiceResponse()
-    _append_prompt(response, request, result_text, language)
+    _speak_matches(response, request, {
+        "age_slab": AGE_SLABS.get(age_choice, ""),
+        "gender": GENDER_MAP.get(gender_choice, ""),
+        "income_slab": INCOME_SLABS.get(income_choice, ""),
+        "occupation": OCCUPATION_MAP.get(occupation_choice, ""),
+    }, language)
+    if state.get("phone"):
+        response.append(_gather_pin(request, "voice_register_pin", "set_pin", language))
     _append_prompt(response, request, _end_line(language), language)
     response.hangup()
-
-    return Response(content=str(response), media_type="application/xml")
+    return _xml(response)
 
 
 @voice_router.post("/csc/results")
@@ -603,6 +672,9 @@ _SEARCH_PROMPT = {
 
 def _download_twilio_recording(recording_url: str) -> bytes:
     """Fetch a Twilio recording (WAV) using the account credentials."""
+    parsed = urlparse(recording_url)
+    if parsed.scheme != "https" or parsed.hostname != "api.twilio.com":
+        return b""
     sid = os.getenv("TWILIO_ACCOUNT_SID")
     token = os.getenv("TWILIO_AUTH_TOKEN")
     url = recording_url if recording_url.endswith((".wav", ".mp3")) else recording_url + ".wav"
@@ -647,8 +719,9 @@ async def voice_search_results(request: Request):
     response = VoiceResponse()
 
     # 1) Speech → text (auto-detect language; reply in the caller's language)
-    transcript = ""
-    audio = _download_twilio_recording(recording_url) if recording_url else b""
+    transcript = str(form.get("SpeechResult", ""))[:200] if request.state.simulator else ""
+    audio = (_download_twilio_recording(recording_url)
+             if recording_url and not request.state.simulator else b"")
     if audio:
         from services.sarvam_service import SarvamASRService
         transcript, detected = SarvamASRService().transcribe_detailed(audio, language="unknown")
@@ -670,7 +743,6 @@ async def voice_search_results(request: Request):
     try:
         from services.semantic import search as semantic_search
         from services.eligibility import evaluate_scheme, ELIGIBLE
-        from services.auth_service import get_profile_slabs
         from services.scheme_cache import get_schemes
 
         slabs = get_profile_slabs(from_number) or {}
@@ -683,8 +755,9 @@ async def voice_search_results(request: Request):
                 continue
             verdict = evaluate_scheme(slabs, scheme).verdict
             if verdict != "not_eligible":
-                ranked.append((scheme.get("name", ""), verdict, sim))
-        ranked.sort(key=lambda r: (r[1] != ELIGIBLE, -r[2]))
+                restricted = any(r.get("profile_field") == "group" for r in scheme.get("eligibility_rules") or [])
+                ranked.append((scheme.get("name", ""), verdict, sim, restricted))
+        ranked.sort(key=lambda r: (r[3], r[1] != ELIGIBLE, -r[2]))
     except Exception as exc:
         logger.exception("Voice semantic search failed: %s", exc)
         ranked = []
@@ -693,7 +766,7 @@ async def voice_search_results(request: Request):
     if ranked:
         top = ranked[:3]
         spoken = ""
-        for i, (name, _v, _s) in enumerate(top, start=1):
+        for i, (name, *_) in enumerate(top, start=1):
             spoken += f"Scheme {i}: {name}. "
         _append_prompt(response, request, _text(language, "search_results_found", count=len(top), details=spoken), language)
     else:

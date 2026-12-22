@@ -1,12 +1,13 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Body, BackgroundTasks
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-from typing import Optional
+from pydantic import BaseModel, Field
 import uvicorn
 import os
-from utils.notifications import send_sms, send_whatsapp
+from core.config import settings
+from core.guards import check_rate, rate_limit, require_admin
 from routes.voice_routes import voice_router
 from routes.digilocker_routes import digilocker_router
 from routes.kyc_routes import kyc_router
@@ -44,14 +45,16 @@ async def lifespan(app: FastAPI):
         pass
 
 
-app = FastAPI(title="Hacknova Backend API", lifespan=lifespan)
+app = FastAPI(title="Haqq API", lifespan=lifespan,
+              docs_url=None if settings.is_production else "/docs",
+              openapi_url=None if settings.is_production else "/openapi.json")
 
 app.include_router(voice_router)
 app.include_router(digilocker_router)
-app.include_router(kyc_router)
+app.include_router(kyc_router, dependencies=[Depends(require_admin)])
 app.include_router(citizen_router)
-app.include_router(assistant_router)
-app.include_router(locate_router)
+app.include_router(assistant_router, dependencies=[Depends(rate_limit("20/minute"))])
+app.include_router(locate_router, dependencies=[Depends(rate_limit("20/minute"))])
 app.include_router(schemes_router)
 
 # Enable CORS for the frontend.
@@ -68,15 +71,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Mock CSC operator directory (kept until a real CSC dashboard/auth is built).
-MOCK_CSC_USERS = {
-    "CSC12345": {"password": "password123", "name": "Jan Seva Kendra - Mumbai"},
-    "CSC67890": {"password": "csc_password", "name": "Digital Seva - Delhi"}
-}
+PHONE = r"^\+?\d{10,13}$"
+PIN = r"^\d{4,6}$"
 
 class CitizenRegister(BaseModel):
-    mobile_number: str
-    pin: str
+    mobile_number: str = Field(pattern=PHONE)
+    pin: str = Field(pattern=PIN)
     age_slab: str = ""
     gender: str = ""
     income_slab: str = ""
@@ -85,19 +85,15 @@ class CitizenRegister(BaseModel):
     state: str = ""          # unlocks State-specific schemes
 
 class CitizenLogin(BaseModel):
-    mobile_number: str
-    pin: str
+    mobile_number: str = Field(pattern=PHONE)
+    pin: str = Field(pattern=PIN)
 
-class CSCLogin(BaseModel):
-    csc_id: str
-    password: str
-
-@app.get("/")
-async def root():
-    return {"message": "Hacknova Backend is running"}
+@app.get("/api/health")
+async def health():
+    return {"status": "ok"}
 
 
-@app.post("/api/scraper/run")
+@app.post("/api/scraper/run", dependencies=[Depends(require_admin)])
 async def run_scraper(background_tasks: BackgroundTasks, num_pages: int = 3):
     """
     Trigger myScheme.gov.in scraper in background.
@@ -119,7 +115,7 @@ async def run_scraper(background_tasks: BackgroundTasks, num_pages: int = 3):
     }
 
 
-@app.post("/api/schemes/ingest")
+@app.post("/api/schemes/ingest", dependencies=[Depends(require_admin)])
 async def ingest_schemes(background_tasks: BackgroundTasks, pages: int = 3):
     """
     Run one live ingestion cycle now: crawl → diff → enrich new/changed →
@@ -140,7 +136,7 @@ async def scheduler_status_route():
     return scheduler_status()
 
 
-@app.post("/api/schemes/enrich")
+@app.post("/api/schemes/enrich", dependencies=[Depends(require_admin)])
 async def enrich_schemes(background_tasks: BackgroundTasks):
     """
     Run the agentic extractor over the current schemes to (re)build structured
@@ -165,7 +161,7 @@ async def scheme_cache_status():
     return cache_status()
 
 
-@app.post("/api/schemes/cache/refresh")
+@app.post("/api/schemes/cache/refresh", dependencies=[Depends(require_admin)])
 async def scheme_cache_refresh():
     """Force-reload the scheme cache from source (Redis/file)."""
     from services.scheme_cache import refresh
@@ -186,7 +182,7 @@ async def get_scraped_schemes():
         schemes = json.load(f)
     return {"count": len(schemes), "schemes": schemes}
 
-@app.post("/api/auth/register")
+@app.post("/api/auth/register", dependencies=[Depends(rate_limit("10/minute"))])
 async def citizen_register(data: CitizenRegister):
     """Register a new citizen with a bcrypt-hashed PIN (SQLite-backed)."""
     try:
@@ -205,9 +201,10 @@ async def citizen_register(data: CitizenRegister):
         raise HTTPException(status_code=409, detail=str(e))
 
 
-@app.post("/api/login/citizen")
+@app.post("/api/login/citizen", dependencies=[Depends(rate_limit("10/minute"))])
 async def citizen_login(data: CitizenLogin):
     """PIN-based login with bcrypt verification against the citizen DB."""
+    check_rate("20/hour", "pin-web", data.mobile_number[-10:])
     profile = login_citizen(data.mobile_number, data.pin)
     if profile is None:
         raise HTTPException(status_code=401, detail="Invalid mobile number or PIN")
@@ -222,7 +219,7 @@ async def citizen_login(data: CitizenLogin):
         "user": {**profile, "type": "citizen"},
     }
 
-@app.post("/api/login/demo")
+@app.post("/api/login/demo", dependencies=[Depends(rate_limit("20/minute"))])
 async def demo_login():
     """
     One-tap demo sign-in as the sample citizen "Ayush Patel".
@@ -249,20 +246,18 @@ async def demo_login():
     }
 
 
-@app.post("/api/login/csc")
-async def csc_login(data: CSCLogin):
-    user = MOCK_CSC_USERS.get(data.csc_id)
-    if not user or user["password"] != data.password:
-        raise HTTPException(status_code=401, detail="Invalid CSC ID or password")
-    
-    return {
-        "success": True,
-        "message": "Login successful",
-        "user": {
-            "name": user["name"],
-            "type": "csc"
-        }
-    }
+# In production the built frontend is served from the same origin.
+DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend", "dist")
+
+@app.get("/{path:path}", include_in_schema=False)
+async def spa(path: str):
+    if path.startswith("api/") or not os.path.isdir(DIST):
+        raise HTTPException(status_code=404, detail="Not found")
+    target = os.path.realpath(os.path.join(DIST, path))
+    if target.startswith(os.path.realpath(DIST) + os.sep) and os.path.isfile(target):
+        return FileResponse(target)
+    return FileResponse(os.path.join(DIST, "index.html"))
+
 
 if __name__ == "__main__":
     uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)

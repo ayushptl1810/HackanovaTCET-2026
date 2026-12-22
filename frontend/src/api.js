@@ -49,11 +49,9 @@ export const api = {
     request(`/api/me/schemes/search?q=${encodeURIComponent(q)}&limit=${limit}`, { authed: true }),
 
   // Applications tracker (tickets)
-  createApplication: (scheme_id, scheme_name, mobile = "") =>
-    request("/api/me/applications", { method: "POST", authed: true, body: { scheme_id, scheme_name, mobile } }),
+  createApplication: (scheme_id, scheme_name) =>
+    request("/api/me/applications", { method: "POST", authed: true, body: { scheme_id, scheme_name } }),
   listApplications: () => request("/api/me/applications", { authed: true }),
-  raiseGrievance: (ticket_id, message) =>
-    request(`/api/me/applications/${encodeURIComponent(ticket_id)}/grievance`, { method: "POST", authed: true, body: { message } }),
 
   // Find help near me (district/state + service points for a pincode)
   locate: (pincode) => request(`/api/locate?pincode=${encodeURIComponent(pincode)}`, {}),

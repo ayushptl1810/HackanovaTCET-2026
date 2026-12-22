@@ -3,7 +3,7 @@ import toast from "react-hot-toast";
 import {
   Search, Sparkles, FileCheck2, FolderDown, Loader2, ChevronDown, ChevronUp,
   ShieldCheck, LayoutGrid, BadgeIndianRupee, ScanFace, Bot, TrendingUp, CircleAlert,
-  CheckCircle2, ClipboardList, Clock, BookOpen, Share2, Users, MessageSquareWarning, HandHeart,
+  CheckCircle2, ClipboardList, Clock, BookOpen, Share2, Users, HandHeart,
 } from "lucide-react";
 import GovHeader from "./GovHeader";
 import GovFooter from "./GovFooter";
@@ -12,52 +12,25 @@ import AutofillAgent from "./AutofillAgent";
 import HelpCentreFinder from "./HelpCentreFinder";
 import ExplainModal from "./ExplainModal";
 import RelativeCheckModal from "./RelativeCheckModal";
-import GrievanceModal from "./GrievanceModal";
 import LifeEvents from "./LifeEvents";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { api, auth } from "../api";
 import {
   entitlementValue, formatINR, completeness, profileGaps, buildApplicant,
-  schemeDeadline, shareSchemes,
+  shareSchemes,
 } from "../lib/rights";
 import { useLang } from "../lib/i18n";
 
-const STATUS_STEPS = ["submitted", "under_review", "approved"];
-const STATUS_LABEL = {
-  submitted: "Submitted", under_review: "Under review", approved: "Approved",
-  grievance_raised: "Grievance raised",
-};
-
-function ApplicationRow({ app, onGrievance }) {
-  const grievance = app.status === "grievance_raised";
-  const idx = grievance ? 0 : Math.max(0, STATUS_STEPS.indexOf(app.status));
+function ApplicationRow({ app }) {
   return (
-    <div className={`border rounded-[16px] p-4 transition-all hover:shadow-md ${grievance ? "border-[var(--warn)]/30 bg-orange-50" : "border-[var(--line)] bg-white hover:border-[var(--line-strong)]"}`}>
+    <div className="border rounded-[16px] p-4 border-[var(--line)] bg-white">
       <div className="flex items-center justify-between gap-2">
         <span className="font-semibold text-[15px] text-[var(--ink)] truncate">{app.scheme_name}</span>
         <span className="badge badge-info shrink-0 px-2.5 py-1">{app.ticket_id}</span>
       </div>
-      <div className="mt-4 flex items-center gap-1.5">
-        {STATUS_STEPS.map((s, i) => (
-          <div key={s} className="flex items-center gap-1.5 flex-1 last:flex-none">
-            <div className={`w-2.5 h-2.5 rounded-full shrink-0 transition-colors ${i <= idx ? "bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.4)]" : "bg-[var(--line-strong)]"}`} />
-            {i < STATUS_STEPS.length - 1 && (
-              <div className={`h-0.5 flex-1 rounded-full transition-colors ${i < idx ? "bg-green-500" : "bg-[var(--line-strong)]"}`} />
-            )}
-          </div>
-        ))}
-      </div>
-      <div className="mt-3 flex items-center justify-between">
-        <span className={`text-[13px] font-medium flex items-center gap-1.5 ${grievance ? "text-[var(--warn)]" : "text-[var(--muted)]"}`}>
-          <Clock size={14} /> {STATUS_LABEL[app.status] || app.status}
-        </span>
-        {!grievance && (
-          <button onClick={() => onGrievance(app)}
-            className="text-[13px] font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1.5 bg-blue-50 px-2 py-1 rounded-md transition-colors">
-            <MessageSquareWarning size={14} /> Raise grievance
-          </button>
-        )}
-      </div>
+      <p className="mt-3 text-[13px] font-medium flex items-center gap-1.5 text-[var(--muted)]">
+        <Clock size={14} /> Saved here. Submit it on the official portal.
+      </p>
     </div>
   );
 }
@@ -67,11 +40,10 @@ const verdictBadge = (v) =>
   : v === "not_eligible" ? ["badge-err", "Not eligible"]
   : ["badge-warn", "Needs info"];
 
-function SchemeCard({ s, verified, onApply, onExplain, t }) {
+function SchemeCard({ s, onApply, onExplain, t }) {
   const [open, setOpen] = useState(false);
   const [cls, label] = verdictBadge(s.eligibility);
   const match = Math.round((s.match_score || 0) * 100);
-  const dl = useMemo(() => schemeDeadline(s), [s]);
   const tt = (k, fallback) => (t ? t(k) : fallback);
   return (
     <div className="card card-hover p-5 md:p-6 flex flex-col rounded-[20px] bg-white border-[var(--line)] border">
@@ -81,12 +53,6 @@ function SchemeCard({ s, verified, onApply, onExplain, t }) {
           <div className="mt-1 text-sm font-medium text-[var(--muted)]">{s.category}</div>
         </div>
         <span className={`badge ${cls} shrink-0 px-3 py-1.5 shadow-sm`}>{label}</span>
-      </div>
-
-      <div className="mt-3">
-        <span className={`badge ${dl.closingSoon ? "badge-err" : "badge-neutral bg-[var(--surface-2)]"}`}>
-          <Clock size={12} /> {dl.hasDeadline ? (dl.closingSoon ? `${tt("badge.closingSoon", "Closing soon")} · ${dl.date}` : dl.label) : tt("badge.openAllYear", "Open all year")}
-        </span>
       </div>
 
       <p className="mt-4 text-[15px] font-medium text-[var(--body)] line-clamp-2">{s.benefit_amount}</p>
@@ -237,7 +203,6 @@ export default function Dashboard() {
   const [agentScheme, setAgentScheme] = useState(null);
   const [explainScheme, setExplainScheme] = useState(null);
   const [showRelative, setShowRelative] = useState(false);
-  const [grievanceApp, setGrievanceApp] = useState(null);
 
   const loadApplications = async () => {
     try { const r = await api.listApplications(); setApplications(r.applications || []); }
@@ -265,16 +230,6 @@ export default function Dashboard() {
       setSchemes(r.results || []);
     } catch (e) { toast.error(e.message); }
     finally { setSearching(false); }
-  };
-
-  const submitGrievance = async (msg) => {
-    const app = grievanceApp;
-    try {
-      const r = await api.raiseGrievance(app.ticket_id, msg || "");
-      toast.success(`Grievance registered — ${r.grievance_id}`);
-      loadApplications();
-      setGrievanceApp(null);
-    } catch (e) { toast.error(e.message || "Could not raise grievance"); }
   };
 
   const showEligible = async () => {
@@ -314,7 +269,7 @@ export default function Dashboard() {
   const applyToScheme = (scheme) => {
     if (verified) { setAgentScheme(scheme); return; }
     setFaceGate({
-      purpose: "confirm it's really you before applying",
+      purpose: "check someone is at the screen before filling the form",
       onPass: () => { setVerified(true); setFaceGate(null); setAgentScheme(scheme); },
     });
   };
@@ -334,7 +289,6 @@ export default function Dashboard() {
             <h1 className="font-heading text-2xl md:text-3xl font-extrabold flex items-center gap-3">
               <HandHeart size={26} className="text-[var(--saffron)] shrink-0" />
               {t("dash.greeting")}{profile?.name ? `, ${profile.name}` : ""}
-              {verified && <span className="badge badge-ok shadow-sm px-3 py-1 bg-green-50"><ScanFace size={14} className="mr-1" /> Verified</span>}
             </h1>
             <p className="text-[15px] font-medium text-[var(--muted)] mt-2">{t("dash.subtitle")}</p>
           </div>
@@ -405,7 +359,7 @@ export default function Dashboard() {
                   <span className="badge bg-[var(--navy)] text-white ml-auto px-3 py-1 shadow-sm">{applications.length}</span>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
-                  {applications.map((a) => <ApplicationRow key={a.ticket_id} app={a} onGrievance={setGrievanceApp} />)}
+                  {applications.map((a) => <ApplicationRow key={a.ticket_id} app={a} />)}
                 </div>
               </div>
             )}
@@ -425,7 +379,7 @@ export default function Dashboard() {
             ) : (
               <div className="grid sm:grid-cols-2 gap-6">
                 {schemes.map((s) => (
-                  <SchemeCard key={s.scheme_id} s={s} verified={verified} onApply={applyToScheme}
+                  <SchemeCard key={s.scheme_id} s={s} onApply={applyToScheme}
                     onExplain={setExplainScheme} t={t} />
                 ))}
               </div>
@@ -446,8 +400,7 @@ export default function Dashboard() {
                 Your documents
               </div>
               <p className="text-[14px] text-[var(--muted)] font-medium mt-3 leading-relaxed">
-                Connect DigiLocker to auto-fetch your Aadhaar, PAN and certificates. A quick face check
-                protects your consent.
+                Demo only: connects to sample documents, not a real DigiLocker account.
               </p>
               {docs.length > 0 ? (
                 <>
@@ -473,7 +426,7 @@ export default function Dashboard() {
               ) : (
                 <button onClick={connectDigiLocker} disabled={connecting} className="btn btn-saffron w-full mt-5 py-3 shadow-orange-500/20 hover:shadow-orange-500/40">
                   {connecting ? <Loader2 className="animate-spin" size={18} /> : <ScanFace size={18} />}
-                  Verify &amp; Connect DigiLocker
+                  Connect DigiLocker (demo)
                 </button>
               )}
             </div>
@@ -510,13 +463,11 @@ export default function Dashboard() {
           onClose={() => setAgentScheme(null)}
           onSubmitted={async (scheme) => {
             try {
-              const mobile = auth.user()?.mobile_number || "";
-              const r = await api.createApplication(scheme.scheme_id, scheme.name, mobile);
-              const sent = r.notification === "sent";
-              toast.success(`Application submitted — ref ${r.application.ticket_id}${sent ? " · SMS sent" : ""}`);
+              const r = await api.createApplication(scheme.scheme_id, scheme.name);
+              toast.success(`Saved to your list — ref ${r.application.ticket_id}`);
               loadApplications();
             } catch (e) {
-              toast.error(e.message || "Could not submit application");
+              toast.error(e.message || "Could not save it");
             }
             setAgentScheme(null);
           }}
@@ -529,8 +480,6 @@ export default function Dashboard() {
       {/* Check for a family member */}
       {showRelative && <RelativeCheckModal onClose={() => setShowRelative(false)} />}
 
-      {/* Raise grievance */}
-      <GrievanceModal app={grievanceApp} onClose={() => setGrievanceApp(null)} onSubmit={submitGrievance} />
 
       <GovFooter />
     </div>

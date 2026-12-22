@@ -7,6 +7,7 @@ Scrapes ALL schemes by handling pagination:
 - Each page contains div[role="article"] elements for schemes
 """
 
+import os
 import json
 import logging
 import time
@@ -21,6 +22,8 @@ from selenium.webdriver.chrome.service import Service
 from bs4 import BeautifulSoup
 
 logging.basicConfig(level=logging.INFO)
+from services.rule_extractor import derive_rules
+
 logger = logging.getLogger(__name__)
 
 BASE_URL = "https://www.myscheme.gov.in"
@@ -41,7 +44,7 @@ def setup_selenium_driver():
     chrome_options.add_experimental_option('useAutomationExtension', False)
 
     try:
-        service = Service(ChromeDriverManager().install())
+        service = Service(os.getenv("CHROMEDRIVER_PATH") or ChromeDriverManager().install())
         driver = webdriver.Chrome(service=service, options=chrome_options)
         logger.info("✓ Selenium WebDriver initialized")
         return driver
@@ -233,18 +236,17 @@ def fetch_raw_schemes(num_pages: int = 3) -> List[Dict[str, Any]]:
         driver = setup_selenium_driver()
         if not driver:
             logger.error("Could not initialize WebDriver")
-            return get_fallback_schemes()
+            return []
 
         # Scrape with pagination
         schemes = scrape_with_pagination(driver, num_pages=num_pages)
 
         if not schemes:
-            logger.warning("No schemes scraped, using fallback")
-            schemes = get_fallback_schemes()
+            logger.warning("No schemes scraped; keeping the existing database")
 
     except Exception as e:
         logger.error(f"Scraping failed: {e}")
-        schemes = get_fallback_schemes()
+        schemes = []
 
     finally:
         if driver:
@@ -254,34 +256,13 @@ def fetch_raw_schemes(num_pages: int = 3) -> List[Dict[str, Any]]:
     return schemes
 
 
-def get_fallback_schemes() -> List[Dict]:
-    """Fallback schemes if scraping fails"""
-    return [
-        {
-            'fields': {
-                'slug': 'post_matric_scholarship',
-                'schemeName': 'Post Matric Scholarship for Students with Disabilities',
-                'briefDescription': 'Scholarship for disabled students pursuing post-matriculate education',
-                'schemeCategory': 'Education',
-                'state': ['ALL'],
-                'documentsRequired': ['aadhaar_card'],
-            }
-        },
-    ]
-
-
 def transform_to_standard_schema(raw_item: Dict) -> Dict[str, Any]:
     """Transform raw scheme data to standard format"""
     fields = raw_item.get('fields', {})
 
-    eligibility_rules = [
-        {
-            "profile_field": "income",
-            "operator": "less_than_or_equal",
-            "value": 150000,
-            "is_mandatory": True
-        }
-    ]
+    # Rules come from the scheme's own text; never assume an income limit.
+    eligibility_rules = derive_rules(
+        fields.get('tags', []), fields.get('briefDescription', ''), fields.get('schemeName', ''))
 
     benefits = {
         "type": "cash_grant",
@@ -354,11 +335,19 @@ def main(num_pages: int = 3, save_output: bool = True) -> List[Dict]:
 
     if save_output:
         import os
-        # Save inside backend/data/ so scheme_matcher_service.py can load it.
+        # Save inside backend/data/ so the API can load it.
         output_path = os.path.normpath(
             os.path.join(os.path.dirname(__file__), "../data/schemes_database.json")
         )
-        save_schemes_to_file(final_database, output_path)
+        # Merge by id: a short crawl must not wipe the schemes we already have.
+        merged = {}
+        if os.path.exists(output_path):
+            with open(output_path, encoding="utf-8") as f:
+                merged = {x["scheme_id"]: x for x in json.load(f)}
+        for x in final_database:
+            merged[x["scheme_id"]] = {**x, **merged.get(x["scheme_id"], {})}
+        if final_database:
+            save_schemes_to_file(list(merged.values()), output_path)
 
     return final_database
 

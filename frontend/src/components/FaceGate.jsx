@@ -219,9 +219,8 @@ export default function FaceGate({ open, purpose = "verify your identity", onVer
 
         <div className="mt-5 flex gap-2">
           <button onClick={onCancel} className="btn btn-outline flex-1">{t("face.cancel")}</button>
-          {status === "error" && (
-            // Graceful degrade: if the camera/model is unavailable, don't hard-block
-            // the demo — let the citizen continue after an explicit choice.
+          {status !== "verified" && (
+            // This is a demo gate: never block on a missing or ignored camera prompt.
             <button onClick={onVerified} className="btn btn-primary flex-1">{t("face.continueNoScan")}</button>
           )}
         </div>

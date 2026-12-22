@@ -17,6 +17,7 @@ a reason, and the caller (the Apply-Agent) falls back to its offline/heuristic
 document checklist rather than blocking or erroring out.
 """
 
+import os
 import logging
 import threading
 import time
@@ -67,7 +68,7 @@ def _get_driver():
     opts.add_experimental_option("excludeSwitches", ["enable-automation"])
     opts.add_experimental_option("useAutomationExtension", False)
 
-    service = Service(ChromeDriverManager().install())
+    service = Service(os.getenv("CHROMEDRIVER_PATH") or ChromeDriverManager().install())
     driver = webdriver.Chrome(service=service, options=opts)
     driver.set_page_load_timeout(_PAGE_LOAD_TIMEOUT)
     _driver = driver

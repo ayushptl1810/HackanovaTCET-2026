@@ -26,7 +26,7 @@ from typing import Any, Dict, List, Optional
 
 import requests
 import jwt
-from fastapi import APIRouter, UploadFile, File
+from fastapi import APIRouter, File, HTTPException, UploadFile
 from pydantic import BaseModel
 
 from core.config import settings
@@ -420,7 +420,9 @@ async def explain_scheme(req: ExplainRequest):
 async def transcribe_audio(file: UploadFile = File(...)):
     """Transcribe audio from the frontend using Sarvam ASR."""
     from services.sarvam_service import SarvamASRService
-    audio_bytes = await file.read()
+    audio_bytes = await file.read(2_000_000 + 1)
+    if len(audio_bytes) > 2_000_000:  # paid ASR: keep clips short
+        raise HTTPException(status_code=413, detail="Recording too long")
     content_type = file.content_type or "audio/webm"
     filename = file.filename or "audio.webm"
     

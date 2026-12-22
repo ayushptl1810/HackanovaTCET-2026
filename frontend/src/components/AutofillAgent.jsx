@@ -172,7 +172,6 @@ function downloadApplicationPdf(scheme, fields, checklist, verification) {
  */
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const slug = (s) => (s || "scheme").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
 
 // --- Per-field editing behaviour, keyed by field.key ------------------------
 // `sanitize` runs on every keystroke (masks / max lengths); `control` picks the
@@ -233,7 +232,7 @@ export default function AutofillAgent({ scheme, applicant, docs = [], onClose, o
   const fields = useRef(applicationFields(scheme, applicant)).current;
   const stats = useRef(automationStats(fields)).current;
   // Prefer the scheme's REAL application page; fall back to a readable stand-in.
-  const portalUrl = (scheme?.official_portal_url || `https://services.india.gov.in/apply/${slug(scheme?.name)}`)
+  const portalUrl = (scheme?.official_portal_url || "application form (demo)")
     .replace(/^https?:\/\//, "");
 
   const [phase, setPhase] = useState("locate");        // locate | fill | review

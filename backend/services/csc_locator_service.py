@@ -1,3 +1,4 @@
+import os
 import logging
 import time
 from typing import Dict, List
@@ -27,7 +28,7 @@ def _setup_driver():
     options.add_argument("--disable-gpu")
     options.add_argument("--window-size=1920,1080")
 
-    service = Service(ChromeDriverManager().install())
+    service = Service(os.getenv("CHROMEDRIVER_PATH") or ChromeDriverManager().install())
     driver = webdriver.Chrome(service=service, options=options)
     logger.info("WebDriver initialized successfully")
     return driver

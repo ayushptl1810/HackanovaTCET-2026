@@ -1,7 +1,6 @@
-import NationalEmblem from "./gov/NationalEmblem";
 import { useLang } from "../lib/i18n";
 
-// Minimalistic Government-of-India style utility strip
+// Utility strip: demo notice, text size, language
 export default function GovTopBar() {
   // Drive the real app-wide i18n (shared with the dashboard, assistant & voice),
   // toggling between English and Hindi — the two most common choices here.
@@ -15,13 +14,7 @@ export default function GovTopBar() {
     <div className="bg-[#F8FAFC] border-b border-[var(--line)] text-[var(--muted)] text-[0.7rem] py-1.5 transition-colors">
       <div className="wrap flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0 opacity-80 hover:opacity-100 transition-opacity cursor-default">
-          <NationalEmblem size={16} motto={false} />
-          <span className="truncate tracking-wide">
-            <span className="font-medium text-[var(--ink)]">भारत सरकार</span>
-            <span className="opacity-50 mx-1">|</span>{t("chrome.govOfIndia")}
-          </span>
-          <span className="hidden md:inline opacity-40 mx-1">|</span>
-          <span className="hidden md:inline font-medium">{t("chrome.ministry")}</span>
+          <span className="truncate font-medium">{t("chrome.demoNotice")}</span>
         </div>
 
         <div className="flex items-center gap-3 shrink-0">

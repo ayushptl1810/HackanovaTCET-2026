@@ -86,7 +86,7 @@ export default function Assistant() {
       setMessages((m) => [...m, { role: "assistant", content: reply }]);
       if (Array.isArray(r.suggestions) && r.suggestions.length) setSuggestions(r.suggestions);
       if (voiceOn) speak(reply, r.reply_lang);
-    } catch (e) {
+    } catch {
       setMessages((m) => [...m, { role: "assistant", content: "I'm having trouble connecting. Please try again in a moment." }]);
     } finally {
       setBusy(false);
@@ -130,7 +130,7 @@ export default function Assistant() {
           } else {
             import("react-hot-toast").then((m) => m.default.error("Could not hear you clearly."));
           }
-        } catch (e) {
+        } catch {
           import("react-hot-toast").then((m) => m.default.error("Transcription failed."));
         } finally {
           setBusy(false);
@@ -147,7 +147,7 @@ export default function Assistant() {
     }
   }, [listening, send]);
 
-  useEffect(() => () => { try { recogRef.current?.stop(); window.speechSynthesis?.cancel(); } catch {} }, []);
+  useEffect(() => () => { try { recogRef.current?.stop(); window.speechSynthesis?.cancel(); } catch { /* already stopped */ } }, []);
 
   return (
     <>

@@ -11,9 +11,10 @@ relative registering. Same matching engine as the logged-in dashboard.
 import logging
 from typing import Optional
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 
+from core.guards import rate_limit
 from services.fuzzy_match import get_top_schemes
 
 logger = logging.getLogger(__name__)
@@ -84,7 +85,7 @@ async def get_scheme_by_id(scheme_id: str):
     return {"success": False, "error": "Scheme not found"}
 
 
-@schemes_router.get("/{scheme_id}/verify")
+@schemes_router.get("/{scheme_id}/verify", dependencies=[Depends(rate_limit("5/minute"))])
 async def verify_scheme(scheme_id: str):
     """
     Cross-check a scheme's document/eligibility requirements against its live

@@ -34,7 +34,7 @@ def main():
     for s in schemes:
         raw = raw_by_name.get(s.get("name", "").strip(), {})
         text = " ".join(filter(None, [raw.get("eligibility_criteria", ""), raw.get("details", "")]))
-        derived = derive_rules(s.get("tags", []), text)
+        derived = derive_rules(s.get("tags", []), text, s.get("name", ""))
         existing = sanitize_rules(s.get("eligibility_rules") or [])
 
         if not existing:

@@ -24,6 +24,7 @@ export default function GovHeader() {
   const navItems = [
     { label: t("nav.home"), to: "/" },
     { label: t("chrome.browseSchemes"), to: "/schemes" },
+    { label: t("nav.phone"), to: "/phone" },
     { label: t("nav.how"), to: "/#how" },
     { label: t("nav.about"), to: "/#about" },
   ];

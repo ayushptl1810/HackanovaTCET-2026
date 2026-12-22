@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import HaqqLogo from "./HaqqLogo";
-import NationalEmblem from "./gov/NationalEmblem";
 import IndianFlag from "./gov/IndianFlag";
 import { useLang } from "../lib/i18n";
 
@@ -32,7 +31,6 @@ const columns = [
       { key: "foot.howItWorks", to: "/#how" },
       { key: "foot.accessibility", to: "/#about" },
       { key: "foot.privacy", to: "/#about" },
-      { key: "foot.grievance", to: "/login" },
     ],
   },
 ];
@@ -71,20 +69,13 @@ export default function GovFooter() {
               </div>
             ))}
 
-            {/* Emblem */}
-            <div className="col-span-2 lg:col-span-1 flex flex-col items-start lg:items-end lg:text-right">
-              <div className="inline-block p-4 rounded-2xl bg-gray-50 border border-gray-100 shadow-sm">
-                <NationalEmblem size={48} />
-                <div className="text-[0.7rem] font-bold text-[var(--navy)] uppercase tracking-wider mt-3">{t("chrome.govOfIndia")}</div>
-              </div>
-            </div>
           </div>
         </div>
 
         <div className="border-t border-[var(--line)] pt-6">
           <div className="wrap text-[13px] font-medium text-[var(--muted)] flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <span>© {new Date().getFullYear()} Haqq · {t("foot.copyright")}</span>
-            <span>{t("foot.dpdpNote")}</span>
+            <span>{t("chrome.demoNotice")}</span>
           </div>
         </div>
       </div>

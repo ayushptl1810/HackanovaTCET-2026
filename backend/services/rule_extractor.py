@@ -164,7 +164,26 @@ def sanitize_rules(rules: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return out
 
 
-def derive_rules(tags: List[str], eligibility_text: str = "") -> List[Dict[str, Any]]:
+# Schemes reserved for a group the profile never records. A rule on "group"
+# always evaluates UNKNOWN, so these show as "needs info", never "eligible".
+# ponytail: name/tags only; reading the eligibility prose would need the LLM.
+_GROUPS = [
+    (r"disab|divyang|handicap|specially[- ]abled|differently[- ]abled", "people with disabilities"),
+    (r"ex[- ]?service", "ex-servicemen families"),
+    (r"safai karamchari", "safai karamcharis"),
+    (r"scheduled caste|\bsc\b", "scheduled castes"),
+    (r"scheduled tribe|\btribal", "scheduled tribes"),
+    (r"backward class|\bobc\b", "backward classes"),
+    (r"minorit", "minority communities"),
+    (r"construction worker|building worker|beedi|mine worker", "registered workers"),
+    (r"fisherm", "fishermen"),
+    (r"weaver|artisan", "weavers and artisans"),
+    (r"professor|faculty|research promotion", "faculty members and institutions"),
+]
+_SCHOOL_PAT = re.compile(r"pre[- ]?matric|class(?:es)?\s+(?:[1-9]|10|i{1,3}|iv|v|vi{1,3}|ix|x)(?:st|nd|rd|th)?\b", re.IGNORECASE)
+
+
+def derive_rules(tags: List[str], eligibility_text: str = "", name: str = "") -> List[Dict[str, Any]]:
     """Derive conservative eligibility_rules from tags + eligibility prose."""
     rules: List[Dict[str, Any]] = []
     seen: set = set()
@@ -186,6 +205,14 @@ def derive_rules(tags: List[str], eligibility_text: str = "") -> List[Dict[str, 
         add(_rule("occupation", "equals", "student"))
     if lowered_tags & _SENIOR_TAGS:
         add(_rule("age", "greater_than_or_equal", 60))
+
+    title = " ".join([name, *lowered_tags]).lower()
+    for pattern, group in _GROUPS:
+        if re.search(pattern, title):
+            add(_rule("group", "equals", group))
+            break
+    if _SCHOOL_PAT.search(title):
+        add(_rule("age", "less_than_or_equal", 17))
 
     text = eligibility_text or ""
     if text:

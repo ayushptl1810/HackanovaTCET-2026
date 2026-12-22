@@ -19,6 +19,7 @@ export default function ExplainModal({ scheme, onClose }) {
   useEffect(() => {
     if (!scheme) return;
     let alive = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset before refetching
     setBusy(true); setText("");
     api.explainScheme(scheme.scheme_id, lang)
       .then((r) => { if (alive) setText(r.reply || ""); })

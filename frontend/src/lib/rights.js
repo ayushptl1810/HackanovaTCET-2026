@@ -173,34 +173,6 @@ function heuristicDocs(scheme) {
 }
 
 // ---------------------------------------------------------------------------
-// Application window / deadlines.
-// The scraped data has no deadlines, so we derive a STABLE illustrative window
-// from the scheme id (most central schemes are open year-round; a few show a
-// closing date). Deterministic so it doesn't jump around between renders.
-// ---------------------------------------------------------------------------
-function hashStr(s) {
-  let h = 0;
-  for (let i = 0; i < (s || "").length; i++) h = (h * 31 + s.charCodeAt(i)) & 0xffffffff;
-  return Math.abs(h);
-}
-
-export function schemeDeadline(scheme) {
-  const h = hashStr(scheme?.scheme_id || scheme?.name || "");
-  // ~1 in 3 schemes have a rolling deadline; the rest are open all year.
-  if (h % 3 !== 0) return { hasDeadline: false, closingSoon: false, label: "Open all year" };
-  const daysLeft = (h % 60) + 3;                     // 3–62 days out
-  const date = new Date(Date.now() + daysLeft * 86400000);
-  const dateStr = date.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
-  return {
-    hasDeadline: true,
-    daysLeft,
-    closingSoon: daysLeft <= 20,
-    date: dateStr,
-    label: `Apply by ${dateStr}`,
-  };
-}
-
-// ---------------------------------------------------------------------------
 // Share to family — compose a message + open the best available share channel.
 // ---------------------------------------------------------------------------
 export function shareText(schemes = [], name = "") {
@@ -208,7 +180,7 @@ export function shareText(schemes = [], name = "") {
   const lines = eligible.map((s) => `• ${s.name}`).join("\n");
   return (
     `Haqq — welfare schemes ${name ? name + " " : ""}may be entitled to:\n\n${lines}\n\n` +
-    `Check what you're entitled to and apply on the Haqq portal.`
+    `Check what you're entitled to on Haqq.`
   );
 }
 

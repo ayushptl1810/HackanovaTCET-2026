@@ -23,7 +23,12 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^[A-Z_]', destructuredArrayIgnorePattern: '^[A-Z_]' }],
     },
+  },
+  {
+    // The provider and its hook belong together; only dev hot-reload is affected.
+    files: ['src/lib/i18n.jsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
   },
 ])

@@ -21,13 +21,15 @@ logger = logging.getLogger(__name__)
 def get_digilocker_provider() -> DigiLockerProvider:
     choice = (settings.digilocker_provider or "mock").lower()
 
-    if choice == "mock" and settings.is_production:
+    if choice == "mock" and settings.is_production and not settings.digilocker_demo:
         raise RuntimeError(
             "DIGILOCKER_PROVIDER=mock is not allowed in production. "
             "Set DIGILOCKER_PROVIDER=meripehchaan with valid partner credentials."
         )
 
     if choice == "meripehchaan":
+        if settings.is_production and not settings.digilocker_jwks_url:
+            raise RuntimeError("Set DIGILOCKER_JWKS_URL so id_tokens are verified.")
         from .meripehchaan_provider import MeriPehchaanDigiLockerProvider
         return MeriPehchaanDigiLockerProvider()
 

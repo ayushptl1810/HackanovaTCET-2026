@@ -1,0 +1,3 @@
+# Optional: better multilingual search. Pulls in torch (large).
+-r requirements.txt
+sentence-transformers>=2.2

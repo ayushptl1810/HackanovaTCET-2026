@@ -9,7 +9,12 @@ commercial-cloud (India-region) deployment without code changes.
 from functools import lru_cache
 from typing import List
 
+from dotenv import load_dotenv
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+# Modules that read os.getenv directly (Sarvam, Twilio, SMTP) need .env too.
+load_dotenv()
 
 
 class Settings(BaseSettings):
@@ -25,7 +30,7 @@ class Settings(BaseSettings):
     # e.g. postgresql+psycopg://user:pass@host:5432/haqse
     database_url: str = "sqlite:///./haqse.db"
 
-    # --- Redis (session state, rate-limit store) ---
+    # --- Redis (optional shared scheme cache) ---
     redis_url: str = "redis://localhost:6379/0"
 
     # --- Security ---
@@ -36,15 +41,15 @@ class Settings(BaseSettings):
     access_token_ttl_minutes: int = 30
 
     # --- CORS ---
-    cors_origins: List[str] = ["*"]  # lock down per-environment in prod
-
-    # --- Rate limiting ---
-    rate_limit_default: str = "60/minute"
+    admin_token: str = ""  # required for scraper/ingest/cache/KYC endpoints
+    public_base_url: str = ""  # public https URL, used to verify Twilio signatures
+    twilio_auth_token: str = ""
 
     # --- DigiLocker / KYC integration ---
     # Provider selection lets the app run fully testable with a mock, and switch
     # to the real official DigiLocker (Meri Pehchaan) OAuth2/OIDC flow via config.
     digilocker_provider: str = "mock"  # mock | meripehchaan | sandbox
+    digilocker_demo: bool = False  # explicitly allow the mock in production (demo sites)
 
     # --- Sandbox (api.sandbox.co.in) KYC DigiLocker aggregator ---
     # Test env returns canned data; live env returns real data (needs product activation).
@@ -105,7 +110,10 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    s = Settings()
+    if s.is_production and (s.jwt_secret.startswith("dev-") or s.phone_hmac_secret.startswith("dev-")):
+        raise RuntimeError("Set JWT_SECRET and PHONE_HMAC_SECRET before running in production.")
+    return s
 
 
 settings = get_settings()

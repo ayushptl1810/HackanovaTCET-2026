@@ -1,0 +1,12 @@
+.git
+.claude
+**/.env
+**/venv
+**/.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/.DS_Store
+**/haqse.db*
+backend/data/schemes_database.json
+readme

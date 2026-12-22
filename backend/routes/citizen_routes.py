@@ -8,7 +8,6 @@ All routes require a citizen Bearer token (issued at /api/login/citizen).
 """
 
 import logging
-import os
 import secrets
 
 from fastapi import APIRouter, Depends, Query
@@ -115,11 +114,7 @@ async def my_schemes(
 class ApplicationCreate(BaseModel):
     scheme_id: str
     scheme_name: str = ""
-    mobile: str = ""       # citizen's own number, for a confirmation SMS/WhatsApp
 
-
-class GrievanceCreate(BaseModel):
-    message: str = ""
 
 
 def _scheme_name(scheme_id: str, fallback: str = "") -> str:
@@ -129,33 +124,9 @@ def _scheme_name(scheme_id: str, fallback: str = "") -> str:
     return fallback or scheme_id
 
 
-def _notify_confirmation(mobile: str, scheme_name: str, ticket_id: str) -> str:
-    """
-    Best-effort transactional confirmation to the citizen's OWN number.
-    Never raises and never blocks the response; gated by NOTIFICATIONS_ENABLED
-    so demos don't hit Twilio with fake numbers. Returns a short status string.
-    """
-    if not mobile:
-        return "no_mobile"
-    if os.getenv("NOTIFICATIONS_ENABLED", "").lower() not in ("1", "true", "yes"):
-        return "disabled"
-    to = mobile if mobile.startswith("+") else f"+91{mobile.lstrip('0')}"
-    msg = (f"Haqq: Your application for '{scheme_name}' is received. "
-           f"Reference: {ticket_id}. Track it on the Haqq portal.")
-    try:
-        from utils.notifications import send_sms, send_whatsapp
-        res = send_sms(to, msg)
-        if not res.get("success"):
-            res = send_whatsapp(to, msg)
-        return "sent" if res.get("success") else "failed"
-    except Exception as exc:
-        logger.warning("confirmation notify failed: %s", exc)
-        return "failed"
-
-
 @citizen_router.post("/applications")
 async def create_application(body: ApplicationCreate, citizen: dict = Depends(get_current_citizen)):
-    """Record a submitted application for the citizen and return its reference."""
+    """Add a scheme to the citizen's own tracker. Nothing is sent to any portal."""
     ticket_id = "HAQ-" + secrets.token_hex(3).upper()   # e.g. HAQ-9F2A1C
     phone_hmac = citizen.get("phone_hmac")
     with get_db() as conn:
@@ -165,10 +136,8 @@ async def create_application(body: ApplicationCreate, citizen: dict = Depends(ge
             (ticket_id, phone_hmac, body.scheme_id),
         )
     scheme_name = _scheme_name(body.scheme_id, body.scheme_name)
-    notify = _notify_confirmation(body.mobile, scheme_name, ticket_id)
     return {
         "success": True,
-        "notification": notify,   # sent | failed | disabled | no_mobile
         "application": {
             "ticket_id": ticket_id,
             "scheme_id": body.scheme_id,
@@ -176,26 +145,6 @@ async def create_application(body: ApplicationCreate, citizen: dict = Depends(ge
             "status": "submitted",
         },
     }
-
-
-@citizen_router.post("/applications/{ticket_id}/grievance")
-async def raise_grievance(ticket_id: str, body: GrievanceCreate, citizen: dict = Depends(get_current_citizen)):
-    """Raise a grievance against one of the citizen's applications (flags it for review)."""
-    phone_hmac = citizen.get("phone_hmac")
-    with get_db() as conn:
-        row = conn.execute(
-            "SELECT ticket_id FROM tickets WHERE ticket_id = ? AND phone_hmac = ?",
-            (ticket_id, phone_hmac),
-        ).fetchone()
-        if not row:
-            return {"success": False, "message": "Application not found"}
-        conn.execute(
-            "UPDATE tickets SET status = 'grievance_raised', priority = 1, updated_at = CURRENT_TIMESTAMP WHERE ticket_id = ?",
-            (ticket_id,),
-        )
-    grievance_id = "GRV-" + secrets.token_hex(3).upper()
-    logger.info("Grievance %s raised on %s: %s", grievance_id, ticket_id, body.message[:200])
-    return {"success": True, "grievance_id": grievance_id, "ticket_id": ticket_id, "status": "grievance_raised"}
 
 
 @citizen_router.get("/applications")

@@ -7,15 +7,16 @@ Cryptographic helpers for phone number hashing and PIN management.
 
 import hashlib
 import hmac
-import os
 import logging
 
 import bcrypt
 
+from core.config import settings
+
 logger = logging.getLogger(__name__)
 
-# Loaded once from env; must be set in production.
-_HMAC_SECRET = os.getenv("PHONE_HMAC_SECRET", "dev-secret-change-me").encode()
+# Must be set in production (enforced in core.config).
+_HMAC_SECRET = settings.phone_hmac_secret.encode()
 
 
 # ---------------------------------------------------------------------------
@@ -24,7 +25,8 @@ _HMAC_SECRET = os.getenv("PHONE_HMAC_SECRET", "dev-secret-change-me").encode()
 
 def phone_to_hmac(phone: str) -> str:
     """Return a hex HMAC-SHA256 digest of the phone number."""
-    normalised = phone.strip().replace("+", "").replace(" ", "")
+    # Last 10 digits, so web "98765 43210" and Twilio "+919876543210" are one person.
+    normalised = "".join(c for c in phone if c.isdigit())[-10:]
     return hmac.new(_HMAC_SECRET, normalised.encode(), hashlib.sha256).hexdigest()
 
 
