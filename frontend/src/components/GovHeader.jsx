@@ -68,9 +68,11 @@ export default function GovHeader() {
                 </button>
               </div>
             ) : (
-              <Link to="/login" className="hidden sm:inline-flex btn btn-primary btn-sm px-5">
-                <LogIn size={16} /> {t("cta.login")}
-              </Link>
+              <div className="hidden sm:block">
+                <Link to="/login" className="btn btn-primary btn-sm px-5">
+                  <LogIn size={16} /> {t("cta.login")}
+                </Link>
+              </div>
             )}
             <button
               className="md:hidden btn btn-ghost btn-sm !px-2"

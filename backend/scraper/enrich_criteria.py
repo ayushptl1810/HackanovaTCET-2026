@@ -74,8 +74,8 @@ def main() -> None:
         sid = s.get("scheme_id")
         if sid in done:
             continue
-        sections = verify._fetch_sections(s.get("official_portal_url", ""))
-        if not sections or not sections["eligibility"]:
+        sections = verify._fetch_sections(s.get("official_portal_url", ""), need="eligibility")
+        if not sections:
             print(i, sid, "no page", flush=True)
             continue
         text = (f"Scheme: {s.get('name')}\nELIGIBILITY:\n" + "\n".join(sections["eligibility"])[:2500]

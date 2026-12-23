@@ -2478,5 +2478,307 @@
    "Income Certificate",
    "Proof reg the health-related situations"
   ]
+ },
+ "icwf": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "The applicant must be an Overseas Indian.",
+   "The applicant must be in a distress situation as defined under the scheme benefits."
+  ],
+  "documents": [
+   "Death Certificate",
+   "Bank details of the deceased",
+   "Insurance Number of the deceased",
+   "Marriage Certificate (spouse)",
+   "Birth Certificate (of children)",
+   "Original Passport of the deceased",
+   "Power of attorney from next‑of‑kin",
+   "Legal Heir Certificate"
+  ]
+ },
+ "nos-swd": {
+  "gender": null,
+  "age_min": null,
+  "age_max": 35,
+  "income_max": 600000,
+  "occupations": [
+   "student"
+  ],
+  "groups": [
+   "people with disabilities"
+  ],
+  "conditions": [
+   "Disability percentage must be 40% or above.",
+   "Applicant must be admitted to or have an unconditional offer for a Master's or Ph.D. program abroad.",
+   "Applicant must be 35 years old or younger on the first day of the advertisement month."
+  ],
+  "documents": [
+   "Pro-forma (duplicate)",
+   "Birth Certificate or 10th standard certificate",
+   "Disability Certificate",
+   "Voter ID",
+   "Aadhaar Card",
+   "Proof of residence (if different)",
+   "PAN Card of applicant",
+   "Bank account copy linked with Aadhaar"
+  ]
+ },
+ "pmjjby": {
+  "gender": null,
+  "age_min": 18,
+  "age_max": 50,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must have an individual bank or post office account."
+  ],
+  "documents": []
+ },
+ "pmsby": {
+  "gender": null,
+  "age_min": 18,
+  "age_max": 70,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Must have an individual bank account with a participating bank",
+   "Must be between 18 and 70 years of age",
+   "Must give consent to join and enable auto‑debit"
+  ],
+  "documents": []
+ },
+ "pbby": {
+  "gender": null,
+  "age_min": 18,
+  "age_max": 65,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be an Overseas Indian with cleared emigration clearance.",
+   "Applicant must be between 18 and 65 years of age.",
+   "Applicant must hold a valid insurance policy under the scheme."
+  ],
+  "documents": [
+   "Police Report confirming accidental death",
+   "Post Mortem Report",
+   "Certificate / Report from concerned Indian Embassy",
+   "Duly attested copy of passport (all pages)",
+   "Medical records pertaining to treatment following the accident",
+   "Disability certificate issued by the competent medical authority",
+   "Original insurance certificate / policy",
+   "Application form for compensation duly filled in all respects and signed by the claimant"
+  ]
+ },
+ "svsgcfrss": {
+  "gender": "female",
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "student"
+  ],
+  "groups": [],
+  "conditions": [
+   "Applicant must be a single girl child as proven by a notarized affidavit.",
+   "Applicant must be pursuing a Ph.D. in Social Sciences at a UGC‑recognized university/college/institute.",
+   "Applicant must be enrolled in an institution covered under UGC section 2(f) and 12(b), deemed university, centrally/state funded or institute of national import"
+  ],
+  "documents": [
+   "Aadhaar Card",
+   "Proof of Identity",
+   "Proof of Age (Birth Certificate or Class 10th Marksheet)",
+   "Bank Details",
+   "Proof of pursuing Ph.D. in Social Sciences",
+   "Passport Size Photograph",
+   "Caste Certificate (if applicable)",
+   "Disability Certificate (if applicable)"
+  ]
+ },
+ "tnnaa": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "The applicant must demonstrate excellent performance and outstanding leadership qualities in adventure activities.",
+   "The applicant must show a sense of adventure discipline and continuous achievement in a specific field of adventure (land, air, or water).",
+   "The award may be given posthumously if applicable."
+  ],
+  "documents": [
+   "Passport Sized Photograph",
+   "Proof of Identity",
+   "Proof of Address",
+   "Proof of Age (10th Marksheet)",
+   "Proof of Educational Qualifications (Marksheets, Degree)",
+   "Duly Filled and Signed Description of Achievements"
+  ]
+ },
+ "tce-swd": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 600000,
+  "occupations": null,
+  "groups": [
+   "people with disabilities"
+  ],
+  "conditions": [
+   "Applicant must be a student admitted in a full‑time course at a notified institution",
+   "Applicant must be pursuing a graduate, post‑graduate degree or diploma",
+   "Applicant must not be the third sibling in the family receiving this scholarship"
+  ],
+  "documents": [
+   "Income Certificate",
+   "Domicile Certificate",
+   "Self‑attested Degree/Mark Sheet",
+   "Fee Receipt of Current Course Year",
+   "Bank Details",
+   "Aadhaar Number",
+   "Bonafide Student Certificate",
+   "Certificate of Disability"
+  ]
+ },
+ "tsigc": {
+  "gender": "female",
+  "age_min": null,
+  "age_max": 15,
+  "income_max": 100000,
+  "occupations": null,
+  "groups": [
+   "below poverty line households"
+  ],
+  "conditions": [
+   "The girl child must be born on or after June 1, 2009.",
+   "Parents must be BPL cardholders or have family income less than ₹1,00,000 per annum.",
+   "Only up to two eligible girl children are covered per family."
+  ],
+  "documents": [
+   "BPL household certificate (attested)",
+   "EPIC of the applicant (attested)",
+   "Birth certificate of the girl child (attested)"
+  ]
+ },
+ "wos-a": {
+  "gender": "female",
+  "age_min": 27,
+  "age_max": 57,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be female and aged between 27 and 57 years (with 5‑year relaxation for SC/ST/OBC and physically challenged candidates).",
+   "Applicant must be unemployed or not holding a regular/permanent position.",
+   "Applicant must possess at least a postgraduate degree in basic or applied sciences (or equivalent professional qualification), an M.Phil/M.Tech/M.Pharm/M.VSc, o"
+  ],
+  "documents": [
+   "Project Proposal Document",
+   "Biodata of PI (Signed)",
+   "Mentor’s Biodata (Signed)",
+   "Caste Certificate (if SC/ST/OBC/PH)",
+   "DOB certificate (10th class passed only)",
+   "Photograph of PI",
+   "Signature of PI",
+   "Highest Degree"
+  ]
+ },
+ "wos-b": {
+  "gender": "female",
+  "age_min": 27,
+  "age_max": 57,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "The applicant must be female and aged between 27 and 57 years (with a 5‑year relaxation for SC/ST/OBC and physically challenged candidates).",
+   "The applicant must be unemployed or not holding a regular/permanent position.",
+   "The applicant must possess at least a postgraduate degree in basic or applied sciences, or an equivalent professional qualification such as B.Tech, MBBS, M.Phil"
+  ],
+  "documents": [
+   "Project Proposal Document",
+   "Biodata of PI (Signed)",
+   "Mentor’s Biodata (Signed)",
+   "Caste Certificate (if SC/ST/OBC/PH)",
+   "DOB certificate (10th class passed only)",
+   "Photograph of PI",
+   "Signature of PI",
+   "Highest Degree"
+  ]
+ },
+ "iu-sss-ner": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 450000,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be a domicile of the North Eastern Region (NER).",
+   "Applicant must have passed Class 12th or equivalent in the preceding year of study.",
+   "Applicant must have secured admission in the first year of a recognized degree, technical or professional course."
+  ],
+  "documents": [
+   "Domicile certificate",
+   "Proof of annual income certificate",
+   "Annual progress report (for renewal)",
+   "Continuation of studies verification"
+  ]
+ },
+ "msssgc": {
+  "gender": "female",
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "student"
+  ],
+  "groups": [],
+  "conditions": [
+   "Applicant must be the single girl child of her family",
+   "Must have secured at least 60% marks in the CBSE Class 10th exam and be studying in Classes 11th or 12th",
+   "Must have passed the CBSE Class 10th examination in 2019"
+  ],
+  "documents": [
+   "Caste certificate",
+   "Income certificate and admission proof",
+   "Bank account details and fee structure",
+   "Passport size photos and scanned signature",
+   "Student ID card",
+   "Class 11th mark sheet",
+   "Bank account linked Aadhaar card, passbook, cancelled cheque",
+   "Affidavit on ₹50 stamp paper attested by gazetted officer"
+  ]
+ },
+ "bhsstg": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "scheduled tribes"
+  ],
+  "conditions": [
+   "Applicant must be a resident of Tripura.",
+   "Applicant must be an ST student studying in classes I to XII and live more than 3 km from the school.",
+   "Applicant must stay in a government‑run hostel or an approved NGO‑run boarding house."
+  ],
+  "documents": [
+   "Caste certificate",
+   "Ration Number",
+   "Aadhaar Number",
+   "Parent's Mobile Number",
+   "School admission Document / School ID Card",
+   "Income Certificate"
+  ]
  }
 }

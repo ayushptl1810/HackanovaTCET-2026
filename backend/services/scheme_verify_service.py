@@ -119,7 +119,7 @@ def _documents_only(lines: list) -> list:
     return [t for t in lines if not _NOT_A_DOCUMENT.search(t)] or lines
 
 
-def _fetch_sections(url: str) -> Optional[Dict[str, list]]:
+def _fetch_sections(url: str, need: str = "documents") -> Optional[Dict[str, list]]:
     """Render the scheme page and return its sections as lists of lines (a raw
     ``requests.get`` returns an empty shell here)."""
     from selenium.common.exceptions import TimeoutException, WebDriverException
@@ -128,7 +128,7 @@ def _fetch_sections(url: str) -> Optional[Dict[str, list]]:
     def _ready(driver):
         raw = driver.execute_script(_SECTIONS_JS)
         sections = {k: _clean_lines(v) for k, v in raw.items()}
-        return sections if sections["documents"] else False
+        return sections if sections[need] else False
 
     with _browser_lock:
         try:

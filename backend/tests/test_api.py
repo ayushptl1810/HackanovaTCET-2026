@@ -81,6 +81,9 @@ def run():
     tripura = {"eligibility_rules": [], "conditions": [], "state_applicable": ["Tripura"]}
     assert evaluate_scheme({"state": "Delhi"}, tripura).verdict == "not_eligible"
     assert evaluate_scheme({"state": "Tripura"}, tripura).verdict == "eligible"
+    from services.criteria import apply_criteria
+    unread = apply_criteria([{"scheme_id": "no-such-page", "eligibility_rules": []}])[0]
+    assert evaluate_scheme(me, unread).verdict == "needs_info"
 
     from services.scheme_verify_service import _documents_only
     assert _documents_only(["Candidates must provide the following:", "Aadhaar Card",

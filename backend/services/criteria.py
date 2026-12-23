@@ -18,6 +18,7 @@ GROUPS = [
     "weavers and artisans", "faculty members and institutions",
 ]
 _OCCUPATIONS = ["student", "farmer", "govt", "other"]
+UNCONFIRMED = "Eligibility could not be confirmed from an official listing"
 
 
 def _int(value: Any, low: int, high: int):
@@ -70,5 +71,8 @@ def apply_criteria(schemes: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         if c:
             s = {**s, "eligibility_rules": to_rules(c), "conditions": c.get("conditions", []),
                  "documents_required": c.get("documents") or s.get("documents_required", [])}
+        else:
+            # No readable official page: guessed rules may rule out, never confirm.
+            s = {**s, "conditions": [UNCONFIRMED]}
         out.append(s)
     return out
