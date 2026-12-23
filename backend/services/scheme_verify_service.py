@@ -24,13 +24,11 @@ import time
 from typing import Any, Dict, Optional
 from urllib.parse import urlparse
 
-from services.extractor import extract_scheme_fields
-
 logger = logging.getLogger(__name__)
 
 _TRUSTED_HOST = "myscheme.gov.in"
 _PAGE_LOAD_TIMEOUT = 15   # seconds — hard cap on a single page render
-_WAIT_TIMEOUT = 10        # seconds — waiting for the scheme content to hydrate
+_WAIT_TIMEOUT = 15        # seconds — waiting for the scheme content to hydrate
 _CACHE_TTL = 12 * 3600    # 12h; scheme requirements rarely change intraday
 
 _browser_lock = threading.Lock()   # serializes navigations on the shared driver
@@ -87,25 +85,46 @@ def _kill_driver():
     _driver = None
 
 
-def _fetch_page_text(url: str) -> Optional[str]:
-    """Render the scheme page and return its visible body text (rendered
-    Next.js content — a raw ``requests.get`` returns an empty shell here)."""
+# The page hydrates each section from a separate API call a few seconds after
+# the header appears, and gives each one a stable id.
+_SECTIONS_JS = """
+const read = (id) => {
+  const s = document.getElementById(id);
+  if (!s) return [];
+  const li = [...s.querySelectorAll('li')].filter((e) => !e.querySelector('li'));
+  return li.length ? li.map((e) => e.innerText) : s.innerText.split('\\n').slice(1);
+};
+return {documents: read('documents-required'), eligibility: read('eligibility'),
+        process: read('application-process')};
+"""
+
+_UI_LABELS = {"online", "offline", "apply now", "check eligibility"}
+
+
+def _clean_lines(lines: Any) -> list:
+    """Drop blanks, zero-width characters, tab/button labels and duplicates."""
+    out = (str(t).replace("\ufeff", "").strip() for t in lines or [])
+    return list(dict.fromkeys(t for t in out if t and t.lower() not in _UI_LABELS))
+
+
+def _fetch_sections(url: str) -> Optional[Dict[str, list]]:
+    """Render the scheme page and return its sections as lists of lines (a raw
+    ``requests.get`` returns an empty shell here)."""
     from selenium.common.exceptions import TimeoutException, WebDriverException
-    from selenium.webdriver.common.by import By
-    from selenium.webdriver.support import expected_conditions as EC
     from selenium.webdriver.support.ui import WebDriverWait
+
+    def _ready(driver):
+        raw = driver.execute_script(_SECTIONS_JS)
+        sections = {k: _clean_lines(v) for k, v in raw.items()}
+        return sections if sections["documents"] else False
 
     with _browser_lock:
         try:
             driver = _get_driver()
             driver.get(url)
-            WebDriverWait(driver, _WAIT_TIMEOUT).until(
-                EC.presence_of_element_located((By.TAG_NAME, "h1"))
-            )
-            text = driver.find_element(By.TAG_NAME, "body").text
-            return text[:4000] if text else None
+            return WebDriverWait(driver, _WAIT_TIMEOUT).until(_ready)
         except TimeoutException:
-            logger.info("Live verify: page did not hydrate in time for %s", url)
+            logger.info("Live verify: no documents section in time for %s", url)
             return None
         except WebDriverException as exc:
             logger.info("Live verify: browser error for %s: %s — relaunching next time", url, exc)
@@ -152,22 +171,18 @@ def verify_scheme_live(scheme_id: str, name: str, official_portal_url: str) -> D
     if not official_portal_url or not _is_trusted(official_portal_url):
         return _fail("not_myscheme_url")
 
-    text = _fetch_page_text(official_portal_url)
-    if not text:
+    sections = _fetch_sections(official_portal_url)
+    if not sections:
         return _fail("fetch_failed")
-
-    extracted = extract_scheme_fields(text, name=name)
-    if not extracted or not extracted.get("documents_required"):
-        return _fail("extraction_failed")
 
     fetched_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now))
     result = {
         "verified": True,
         "reason": None,
         "source_url": official_portal_url,
-        "documents_required": extracted["documents_required"],
-        "eligibility_summary": (extracted.get("benefits") or {}).get("description", "")[:280],
-        "application_process": extracted.get("application_process", [])[:8],
+        "documents_required": sections["documents"][:12],
+        "eligibility_summary": " ".join(sections["eligibility"])[:280],
+        "application_process": sections["process"][:8],
         "fetched_at": fetched_at,
         "cached": False,
     }

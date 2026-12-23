@@ -76,11 +76,11 @@ class Settings(BaseSettings):
     # --- Agentic scheme extractor (Groq, OpenAI-compatible) ---
     groq_api_key: str = ""
     groq_base_url: str = "https://api.groq.com/openai/v1"
-    groq_model: str = "llama-3.3-70b-versatile"
-    # Tried in order when the primary model returns 429 (daily token cap).
+    groq_model: str = "openai/gpt-oss-120b"
+    # Tried in order when the primary model fails (e.g. 429, daily token cap).
     groq_fallback_models: List[str] = [
-        "llama-3.1-8b-instant",
-        "gemma2-9b-it",
+        "openai/gpt-oss-20b",
+        "qwen/qwen3.8-27b",
     ]
 
     # --- Ingestion scheduler (live refresh) ---

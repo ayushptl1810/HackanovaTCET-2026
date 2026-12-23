@@ -203,17 +203,26 @@ export async function shareSchemes(schemes, name) {
 // treated as authoritative — it replaces the offline/heuristic guess instead
 // of merging with it, since it reflects what the official page currently says.
 export function docChecklist(scheme, docs = [], liveDocuments = null) {
+  const isLive = Array.isArray(liveDocuments) && liveDocuments.length > 0;
   let req;
-  if (Array.isArray(liveDocuments) && liveDocuments.length) {
-    req = new Set(liveDocuments.map((d) => String(d).toLowerCase()));
+  if (isLive) {
+    req = new Set(liveDocuments.map(String));
   } else {
     req = new Set((scheme?.documents_required || []).map((d) => String(d).toLowerCase()));
     heuristicDocs(scheme).forEach((d) => req.add(d));
   }
   const haveNames = (docs || []).map((d) => (d.name || "").toLowerCase());
+  // Live entries are myScheme's own sentences: shown as written, and matched to
+  // the citizen's documents on whole words ("pan" must not match "panchayat").
+  const liveKeywords = (text) => {
+    const low = text.toLowerCase();
+    return Object.values(DOC_MATCH).flat()
+      .filter((k) => new RegExp(`\\b${k === "disab" ? k : `${k}\\b`}`).test(low));
+  };
   return [...req].map((slug) => {
-    const kws = DOC_MATCH[slug] || [slug.split("_")[0]];
+    const kws = isLive ? liveKeywords(slug) : DOC_MATCH[slug] || [slug.split("_")[0]];
     const have = haveNames.some((h) => kws.some((k) => h.includes(k)));
-    return { slug, label: DOC_LABELS[slug] || slug.replace(/_/g, " "), have };
+    const label = isLive ? slug : DOC_LABELS[slug] || slug.replace(/_/g, " ");
+    return { slug, label, have };
   }).sort((a, b) => (a.have === b.have ? 0 : a.have ? -1 : 1));
 }

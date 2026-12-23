@@ -18,7 +18,7 @@ import secrets
 from dataclasses import asdict
 from typing import Optional
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Header, HTTPException, Query
 from fastapi.responses import RedirectResponse, Response
 
 from services.digilocker import get_digilocker_provider, DigiLockerError
@@ -117,7 +117,10 @@ async def digilocker_callback(
 
 
 @digilocker_router.get("/documents")
-async def digilocker_documents(access_token: str = Query(..., description="DigiLocker access token from callback")):
+async def digilocker_documents(
+    # A header, not the query string: URLs end up in server logs and history.
+    access_token: str = Header(..., alias="X-DigiLocker-Token", description="DigiLocker access token from callback"),
+):
     """List issued documents for a DigiLocker access token."""
     provider = get_digilocker_provider()
     try:
@@ -129,7 +132,7 @@ async def digilocker_documents(access_token: str = Query(..., description="DigiL
 
 @digilocker_router.get("/file")
 async def digilocker_file(
-    access_token: str = Query(...),
+    access_token: str = Header(..., alias="X-DigiLocker-Token"),
     uri: str = Query(..., description="Document URI from the issued-documents list"),
 ):
     """Fetch a single document's bytes by URI."""

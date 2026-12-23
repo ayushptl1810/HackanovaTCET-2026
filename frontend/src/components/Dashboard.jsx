@@ -21,6 +21,12 @@ import {
 } from "../lib/rights";
 import { useLang } from "../lib/i18n";
 
+const OPERATOR_WORDS = {
+  equals: "is", not_equals: "is not", in: "is one of", not_in: "is not one of",
+  less_than: "below", less_than_or_equal: "at most",
+  greater_than: "above", greater_than_or_equal: "at least",
+};
+
 function ApplicationRow({ app }) {
   return (
     <div className="border rounded-[16px] p-4 border-[var(--line)] bg-white">
@@ -85,7 +91,7 @@ function SchemeCard({ s, onApply, onExplain, t }) {
               {r.outcome === "pass" ? <CheckCircle2 size={16} className="text-green-500 shrink-0 mt-0.5" />
                 : r.outcome === "fail" ? <CircleAlert size={16} className="text-red-500 shrink-0 mt-0.5" />
                 : <CircleAlert size={16} className="text-orange-500 shrink-0 mt-0.5" />}
-              <span className="text-[var(--body)] font-medium leading-snug">{r.field} {r.operator} {String(r.value)}</span>
+              <span className="text-[var(--body)] font-medium leading-snug first-letter:uppercase">{r.field} {OPERATOR_WORDS[r.operator] || r.operator} {[].concat(r.value).join(", ")}</span>
             </li>
           ))}
         </ul>
@@ -348,7 +354,7 @@ export default function Dashboard() {
 
         <div className="grid lg:grid-cols-3 gap-8 mt-8">
           {/* Schemes */}
-          <section className="lg:col-span-2">
+          <section className="lg:col-span-2 min-w-0">
             {applications.length > 0 && mode === "eligible" && (
               <div className="card p-6 md:p-8 mb-8 rounded-[24px] bg-gradient-to-b from-white to-gray-50/50">
                 <div className="flex items-center gap-2.5 font-heading text-lg font-bold text-[var(--ink)] mb-5">
@@ -358,7 +364,7 @@ export default function Dashboard() {
                   {t("dash.myApplications")}
                   <span className="badge bg-[var(--navy)] text-white ml-auto px-3 py-1 shadow-sm">{applications.length}</span>
                 </div>
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {applications.map((a) => <ApplicationRow key={a.ticket_id} app={a} />)}
                 </div>
               </div>

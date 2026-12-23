@@ -33,6 +33,8 @@ def run():
                      "/api/schemes/cache/refresh", "/api/kyc/pan/verify"):
             assert c.post(path, json={}).status_code == 403, path
         assert c.post("/api/login/csc", json={}).status_code in (404, 405)
+        # DigiLocker token is taken from a header only, never the URL.
+        assert c.get("/api/digilocker/documents?access_token=x").status_code == 422
 
         # Simulator cannot act as a real person's number.
         r = c.post("/api/voice/schemes/check", headers=SIM,
@@ -65,6 +67,10 @@ def run():
     assert evaluate_scheme(adult, scheme).verdict == "needs_info"
     school = {"eligibility_rules": derive_rules([], "", "Pre Matric Scholarship")}
     assert evaluate_scheme(adult, school).verdict == "not_eligible"
+
+    # Live-verify page lines: blanks, tab labels and duplicates are dropped.
+    from services.scheme_verify_service import _clean_lines
+    assert _clean_lines(["Online", " Aadhaar Card\ufeff", "", "Aadhaar Card", "Apply Now"]) == ["Aadhaar Card"]
     print("all checks passed")
 
 
