@@ -19,6 +19,7 @@ GROUPS = [
 ]
 _OCCUPATIONS = ["student", "farmer", "govt", "other"]
 UNCONFIRMED = "Eligibility could not be confirmed from an official listing"
+UNREAD_LIMITS = "Check who can apply on the official page"
 
 
 def _int(value: Any, low: int, high: int):
@@ -69,7 +70,10 @@ def apply_criteria(schemes: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     for s in schemes:
         c = criteria.get(s.get("scheme_id"))
         if c:
-            s = {**s, "eligibility_rules": to_rules(c), "conditions": c.get("conditions", []),
+            rules = to_rules(c)
+            # Nothing extracted is more likely a missed restriction than a scheme for everyone.
+            s = {**s, "eligibility_rules": rules,
+                 "conditions": c.get("conditions") or ([] if rules else [UNREAD_LIMITS]),
                  "documents_required": c.get("documents") or s.get("documents_required", [])}
         else:
             # No readable official page: guessed rules may rule out, never confirm.
