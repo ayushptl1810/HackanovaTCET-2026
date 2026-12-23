@@ -68,6 +68,24 @@ def run():
     school = {"eligibility_rules": derive_rules([], "", "Pre Matric Scholarship")}
     assert evaluate_scheme(adult, school).verdict == "not_eligible"
 
+    # State limits, groups and requirements the profile cannot answer.
+    from services.criteria import clean_criteria, to_rules
+    found = clean_criteria({"age_min": 18, "groups": ["scheduled castes", "made up"],
+                            "conditions": ["3rd-year B.Tech student"], "income_max": "lots"})
+    assert found["groups"] == ["scheduled castes"] and found["income_max"] is None
+    s = {"eligibility_rules": to_rules(found), "conditions": found["conditions"]}
+    me = {"age": 20, "groups": ["scheduled castes"]}
+    assert evaluate_scheme(me, s).verdict == "needs_info"
+    assert evaluate_scheme({**me, "groups": []}, s).verdict == "not_eligible"
+    assert evaluate_scheme(me, {**s, "conditions": []}).verdict == "eligible"
+    tripura = {"eligibility_rules": [], "conditions": [], "state_applicable": ["Tripura"]}
+    assert evaluate_scheme({"state": "Delhi"}, tripura).verdict == "not_eligible"
+    assert evaluate_scheme({"state": "Tripura"}, tripura).verdict == "eligible"
+
+    from services.scheme_verify_service import _documents_only
+    assert _documents_only(["Candidates must provide the following:", "Aadhaar Card",
+                            "Candidate must submit the feedback form."]) == ["Aadhaar Card"]
+
     # Live-verify page lines: blanks, tab labels and duplicates are dropped.
     from services.scheme_verify_service import _clean_lines
     assert _clean_lines(["Online", " Aadhaar Card\ufeff", "", "Aadhaar Card", "Apply Now"]) == ["Aadhaar Card"]

@@ -6,20 +6,26 @@ import { ArrowRight, ArrowLeft, CheckCircle2, User, MapPin, Briefcase, IndianRup
 import GovHeader from "./GovHeader";
 import GovFooter from "./GovFooter";
 import { useLang } from "../lib/i18n";
+import { STATES, GROUPS, incomeSlab, ageSlab } from "../lib/profile";
 
 export default function SchemeWizard() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const say = (en, hi) => (lang === "hi" ? hi : en);
   const [step, setStep] = useState(1);
   const [busy, setBusy] = useState(false);
   const nav = useNavigate();
   
   const [profile, setProfile] = useState({
     gender: "",
-    age_slab: "",
+    age: "",
     state: "",
     occupation: "",
-    income_slab: ""
+    annual_income: "",
+    groups: []
   });
+  const toggleGroup = (id) => setProfile(p => ({
+    ...p, groups: p.groups.includes(id) ? p.groups.filter(g => g !== id) : [...p.groups, id]
+  }));
 
   const next = () => setStep(s => s + 1);
   const prev = () => setStep(s => Math.max(1, s - 1));
@@ -29,7 +35,10 @@ export default function SchemeWizard() {
   const handleSubmit = async () => {
     setBusy(true);
     try {
-      const payload = { ...profile, annual_income: 0 };
+      const age = Number(profile.age);
+      const annual_income = Number(profile.annual_income);
+      const payload = { ...profile, age, annual_income,
+        age_slab: ageSlab(age), income_slab: incomeSlab(annual_income) };
       const res = await api.checkSchemes(payload);
       // We pass the results to a new route /results to show them
       nav("/results", { state: { results: res.schemes, profile: payload } });
@@ -41,10 +50,10 @@ export default function SchemeWizard() {
   };
 
   const isStepValid = () => {
-    if (step === 1) return profile.gender && profile.age_slab;
+    if (step === 1) return profile.gender && Number(profile.age) >= 1 && Number(profile.age) <= 120;
     if (step === 2) return profile.state !== "";
     if (step === 3) return profile.occupation !== "";
-    if (step === 4) return profile.income_slab !== "";
+    if (step === 4) return profile.annual_income !== "" && Number(profile.annual_income) >= 0;
     return true;
   };
 
@@ -57,7 +66,7 @@ export default function SchemeWizard() {
           
           {/* Progress Bar */}
           <div className="flex gap-2 mb-10">
-            {[1, 2, 3, 4].map(i => (
+            {[1, 2, 3, 4, 5].map(i => (
               <div key={i} className={`h-1.5 flex-1 rounded-full transition-colors ${i <= step ? 'bg-blue-600' : 'bg-gray-100'}`} />
             ))}
           </div>
@@ -84,15 +93,9 @@ export default function SchemeWizard() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-bold text-[var(--ink)] mb-2">{t("wiz.selectAge")}</label>
-                    <div className="grid grid-cols-2 gap-3">
-                      {[{id: "1", label: t("opt.age.below18")}, {id: "2", label: t("opt.age.18_35")}, {id: "3", label: t("opt.age.36_59")}, {id: "4", label: t("opt.age.60plus")}].map(a => (
-                        <button key={a.id} onClick={() => update("age_slab", a.id)}
-                          className={`py-3 px-4 rounded-xl border text-sm font-bold transition-all ${profile.age_slab === a.id ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-[var(--line)] bg-white text-[var(--muted)] hover:border-blue-300'}`}>
-                          {a.label}
-                        </button>
-                      ))}
-                    </div>
+                    <label htmlFor="wiz-age" className="block text-sm font-bold text-[var(--ink)] mb-2">{say("Your age in years", "आपकी आयु (वर्षों में)")}</label>
+                    <input id="wiz-age" type="number" inputMode="numeric" min="1" max="120" value={profile.age}
+                      onChange={e => update("age", e.target.value)} className="w-full field py-3 bg-white" />
                   </div>
                 </div>
               </div>
@@ -113,11 +116,7 @@ export default function SchemeWizard() {
                     className="w-full field py-3 bg-white"
                   >
                     <option value="" disabled>{t("login.selectState")}</option>
-                    <option value="Maharashtra">Maharashtra</option>
-                    <option value="Delhi">Delhi</option>
-                    <option value="Karnataka">Karnataka</option>
-                    <option value="Gujarat">Gujarat</option>
-                    <option value="Other">Other State</option>
+                    {STATES.map(s => <option key={s} value={s}>{s}</option>)}
                   </select>
                 </div>
               </div>
@@ -153,19 +152,26 @@ export default function SchemeWizard() {
                   <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">{t("wiz.incomeQ")}</h2>
                 </div>
 
-                <div className="grid grid-cols-1 gap-3">
-                  {[
-                    {id: "1", label: t("wiz.incLow")},
-                    {id: "2", label: t("wiz.incMid")},
-                    {id: "3", label: t("wiz.incHigh")}
-                  ].map(i => (
-                    <button key={i.id} onClick={() => update("income_slab", i.id)}
-                      className={`py-4 px-4 rounded-xl border text-sm font-bold transition-all text-left ${profile.income_slab === i.id ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-[var(--line)] bg-white text-[var(--muted)] hover:border-blue-300'}`}>
-                      {i.label}
-                    </button>
+                <label htmlFor="wiz-income" className="block text-sm font-bold text-[var(--ink)] mb-2">{say("Yearly family income in rupees", "परिवार की वार्षिक आय (रुपये)")}</label>
+                <input id="wiz-income" type="number" inputMode="numeric" min="0" step="10000" placeholder="150000"
+                  value={profile.annual_income} onChange={e => update("annual_income", e.target.value)}
+                  className="w-full field py-3 bg-white" />
+              </div>
+            )}
+
+            {step === 5 && (
+              <fieldset className="fade-up">
+                <legend className="font-heading text-2xl font-bold text-[var(--ink)] mb-1">{say("Do any of these apply to you?", "क्या इनमें से कुछ आप पर लागू होता है?")}</legend>
+                <p className="text-sm text-[var(--muted)] mb-4">{say("Many schemes are only for these groups. Tick all that apply, or none.", "कई योजनाएँ केवल इन वर्गों के लिए हैं। जो लागू हों चुनें।")}</p>
+                <div className="grid sm:grid-cols-2 gap-2">
+                  {GROUPS.map(g => (
+                    <label key={g.id} className="flex items-center gap-2 py-2 px-3 rounded-xl border border-[var(--line)] bg-white text-sm font-medium cursor-pointer">
+                      <input type="checkbox" checked={profile.groups.includes(g.id)} onChange={() => toggleGroup(g.id)} />
+                      {say(g.en, g.hi)}
+                    </label>
                   ))}
                 </div>
-              </div>
+              </fieldset>
             )}
           </div>
 
@@ -179,7 +185,7 @@ export default function SchemeWizard() {
               <ArrowLeft size={16} /> {t("common.back")}
             </button>
 
-            {step < 4 ? (
+            {step < 5 ? (
               <button
                 onClick={next}
                 disabled={!isStepValid()}

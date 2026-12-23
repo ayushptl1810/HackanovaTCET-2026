@@ -9,10 +9,10 @@ relative registering. Same matching engine as the logged-in dashboard.
 """
 
 import logging
-from typing import Optional
+from typing import List, Optional
 
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from core.guards import rate_limit
 from services.fuzzy_match import get_top_schemes
@@ -35,6 +35,8 @@ class RelativeProfile(BaseModel):
     annual_income: int = 0
     occupation: str = "1"
     state: str = ""
+    age: int = Field(0, ge=0, le=120)            # exact age, when known
+    groups: Optional[List[str]] = Field(None, max_length=20)   # None = not asked
 
 
 @schemes_router.post("/check")
@@ -48,6 +50,8 @@ async def check_eligibility(p: RelativeProfile, limit: int = 12):
         "state": (p.state or "").strip(),
         "docs_available": "[]",
         "verified_tier": 0,
+        "age": p.age,
+        "groups": p.groups,
     }
     results = get_top_schemes(slabs, limit=limit)
     return {
@@ -59,6 +63,7 @@ async def check_eligibility(p: RelativeProfile, limit: int = 12):
                 "name": r.name,
                 "eligibility": r.eligibility,
                 "match_score": r.match_score,
+                "to_check": [x["value"] for x in r.reasons or [] if x["field"] == "check"],
                 "benefit_amount": r.benefit_amount,
                 "category": r.category,
                 "documents_required": r.documents_required or [],

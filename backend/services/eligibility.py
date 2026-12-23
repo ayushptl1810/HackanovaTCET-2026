@@ -88,6 +88,8 @@ def _numeric_range(field_name: str, profile: Dict[str, Any]) -> Optional[Tuple[f
         slab = str(profile.get("income_slab", "")).strip().lower()
         return _INCOME_SLAB_RANGES.get(slab)
     if field_name in ("age", "age_slab"):
+        if profile.get("age"):          # exact age from the questionnaire
+            return (profile["age"], profile["age"])
         slab = str(profile.get("age_slab", "")).strip()
         return _AGE_SLAB_RANGES.get(slab)
     return None
@@ -172,7 +174,11 @@ def evaluate_rule(rule: Dict[str, Any], profile: Dict[str, Any]) -> RuleOutcome:
     val = rule.get("value")
     mand = bool(rule.get("is_mandatory", False))
 
-    if fld == "gender":
+    if fld == "group":
+        mine = profile.get("groups")    # None = never asked; [] = none apply
+        wanted = val if isinstance(val, list) else [val]
+        outcome = UNKNOWN if mine is None else (PASS if set(mine) & set(wanted) else FAIL)
+    elif fld == "gender":
         outcome = _eval_gender(op, _categorical_value("gender", profile), val)
     elif fld in ("income", "income_slab", "age", "age_slab"):
         rng = _numeric_range(fld, profile)
@@ -190,12 +196,21 @@ def evaluate_rule(rule: Dict[str, Any], profile: Dict[str, Any]) -> RuleOutcome:
 
 
 def evaluate_scheme(profile: Dict[str, Any], scheme: Dict[str, Any]) -> EligibilityResult:
-    rules = scheme.get("eligibility_rules", []) or []
-    if not rules:
-        # No rules to evaluate → treat as broadly available, mid score.
-        return EligibilityResult(verdict=NEEDS_INFO, score=0.5, reasons=[])
+    rules = list(scheme.get("eligibility_rules", []) or [])
+    states = scheme.get("state_applicable") or ["ALL"]
+    if "ALL" not in states:
+        rules.append({"profile_field": "state", "operator": "in", "value": states, "is_mandatory": True})
+        if str(profile.get("state", "")).lower() == "other":
+            profile = {**profile, "state": ""}
+    # Requirements read from the official page that the profile cannot answer.
+    conditions = scheme.get("conditions")
+    if not rules and not conditions:
+        # Page read and nothing restricts it → open to all; never read → unknown.
+        verdict, score = (ELIGIBLE, 0.6) if conditions is not None else (NEEDS_INFO, 0.5)
+        return EligibilityResult(verdict=verdict, score=score, reasons=[])
 
     reasons = [evaluate_rule(r, profile) for r in rules]
+    reasons += [RuleOutcome("check", "", c, True, UNKNOWN) for c in conditions or []]
 
     mandatory = [r for r in reasons if r.is_mandatory]
     any_mandatory_fail = any(r.outcome == FAIL for r in mandatory)

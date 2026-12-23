@@ -45,6 +45,8 @@ npm install
 npm run dev                               # http://localhost:5173
 ```
 
+Eligibility criteria are read from each scheme's official page into `backend/data/scheme_criteria.json`. After adding schemes, run `python scraper/enrich_criteria.py` from `backend/` (needs `GROQ_API_KEY` and Chrome; it resumes where it stopped).
+
 Tests (no keys or network): `pip install httpx && python tests/test_api.py` from `backend/`.
 
 ## Deploy

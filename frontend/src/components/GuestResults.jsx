@@ -25,13 +25,18 @@ export default function GuestResults() {
           {results.map((s, i) => (
             <div key={i} className="card p-6 bg-white border border-[var(--line)] rounded-[20px] flex flex-col hover:border-blue-200 transition-colors">
               <div className="flex-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-green-700 bg-green-50 px-2 py-1 rounded-md mb-3 inline-block">
-                  <CheckCircle2 size={12} className="inline mr-1 mb-0.5" /> {t("guest.matched")}
+                <span className={`badge mb-3 ${s.eligibility === "eligible" ? "badge-ok" : "badge-warn"}`}>
+                  <CheckCircle2 size={12} /> {s.eligibility === "eligible" ? t("badge.eligible") : t("badge.needsInfo")}
                 </span>
                 <h3 className="font-heading text-lg font-bold text-[var(--ink)] leading-snug">{s.name}</h3>
                 <p className="mt-3 text-[14px] font-medium text-[var(--muted)] line-clamp-3">
                   {s.benefit_amount || t("guest.defaultBenefit")}
                 </p>
+                {s.to_check?.length > 0 && (
+                  <ul className="mt-3 text-[13px] text-[var(--body)] list-disc pl-4 space-y-1">
+                    {s.to_check.map((c) => <li key={c}>Check: {c}</li>)}
+                  </ul>
+                )}
               </div>
               <div className="mt-6 pt-4 border-t border-[var(--line)] flex items-center justify-between">
                 <span className="text-xs text-[var(--muted)] font-bold">{s.category}</span>

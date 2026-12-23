@@ -203,12 +203,17 @@ export async function shareSchemes(schemes, name) {
 // treated as authoritative — it replaces the offline/heuristic guess instead
 // of merging with it, since it reflects what the official page currently says.
 export function docChecklist(scheme, docs = [], liveDocuments = null) {
-  const isLive = Array.isArray(liveDocuments) && liveDocuments.length > 0;
+  // Names written out by myScheme (live, or saved from the official page) are
+  // shown as they are; short slugs like "aadhaar_card" are not.
+  const saved = (scheme?.documents_required || []).map(String);
+  const written = liveDocuments?.length ? liveDocuments.map(String)
+    : saved.some((d) => d.includes(" ")) ? saved : null;
+  const isLive = Boolean(written);
   let req;
   if (isLive) {
-    req = new Set(liveDocuments.map(String));
+    req = new Set(written);
   } else {
-    req = new Set((scheme?.documents_required || []).map((d) => String(d).toLowerCase()));
+    req = new Set(saved.map((d) => d.toLowerCase()));
     heuristicDocs(scheme).forEach((d) => req.add(d));
   }
   const haveNames = (docs || []).map((d) => (d.name || "").toLowerCase());

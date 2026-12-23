@@ -91,7 +91,7 @@ function SchemeCard({ s, onApply, onExplain, t }) {
               {r.outcome === "pass" ? <CheckCircle2 size={16} className="text-green-500 shrink-0 mt-0.5" />
                 : r.outcome === "fail" ? <CircleAlert size={16} className="text-red-500 shrink-0 mt-0.5" />
                 : <CircleAlert size={16} className="text-orange-500 shrink-0 mt-0.5" />}
-              <span className="text-[var(--body)] font-medium leading-snug first-letter:uppercase">{r.field} {OPERATOR_WORDS[r.operator] || r.operator} {[].concat(r.value).join(", ")}</span>
+              <span className="text-[var(--body)] font-medium leading-snug first-letter:uppercase">{r.field === "check" ? `Check: ${r.value}` : `${r.field} ${OPERATOR_WORDS[r.operator] || r.operator} ${[].concat(r.value).join(", ")}`}</span>
             </li>
           ))}
         </ul>

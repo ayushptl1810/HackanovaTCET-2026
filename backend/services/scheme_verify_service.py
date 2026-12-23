@@ -18,6 +18,7 @@ document checklist rather than blocking or erroring out.
 """
 
 import os
+import re
 import logging
 import threading
 import time
@@ -107,6 +108,17 @@ def _clean_lines(lines: Any) -> list:
     return list(dict.fromkeys(t for t in out if t and t.lower() not in _UI_LABELS))
 
 
+# ponytail: phrase list, not understanding; lines it misses still show up.
+_NOT_A_DOCUMENT = re.compile(
+    r":$|^(note\b|upon\b|after\b|please\b|any other|the following|all (the )?documents)"
+    r"|must (submit|provide|upload|attach|be submitted)|the feedback form", re.IGNORECASE)
+
+
+def _documents_only(lines: list) -> list:
+    """Drop intro sentences and instructions from a documents section."""
+    return [t for t in lines if not _NOT_A_DOCUMENT.search(t)] or lines
+
+
 def _fetch_sections(url: str) -> Optional[Dict[str, list]]:
     """Render the scheme page and return its sections as lists of lines (a raw
     ``requests.get`` returns an empty shell here)."""
@@ -180,7 +192,7 @@ def verify_scheme_live(scheme_id: str, name: str, official_portal_url: str) -> D
         "verified": True,
         "reason": None,
         "source_url": official_portal_url,
-        "documents_required": sections["documents"][:12],
+        "documents_required": _documents_only(sections["documents"])[:12],
         "eligibility_summary": " ".join(sections["eligibility"])[:280],
         "application_process": sections["process"][:8],
         "fetched_at": fetched_at,

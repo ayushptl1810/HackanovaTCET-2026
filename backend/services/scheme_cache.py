@@ -22,6 +22,7 @@ import time
 from typing import Any, Dict, List, Optional, Tuple
 
 from core.config import settings
+from services.criteria import apply_criteria
 
 logger = logging.getLogger(__name__)
 
@@ -58,8 +59,8 @@ def _load_from_file() -> List[Dict]:
 def _load_source() -> Tuple[List[Dict], str]:
     schemes = _load_from_redis()
     if schemes is not None:
-        return schemes, "redis"
-    return _load_from_file(), "file"
+        return apply_criteria(schemes), "redis"
+    return apply_criteria(_load_from_file()), "file"
 
 
 def _rebuild_indexes(schemes: List[Dict]) -> None:

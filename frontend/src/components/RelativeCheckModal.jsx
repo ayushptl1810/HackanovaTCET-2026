@@ -2,6 +2,7 @@ import { useState } from "react";
 import { X, Users, Loader2, Search, ArrowLeft } from "lucide-react";
 import { api } from "../api";
 import { useLang } from "../lib/i18n";
+import { STATES } from "../lib/profile";
 
 /*
  * RelativeCheckModal — "check for a family member".
@@ -12,8 +13,6 @@ const AGE = [["1", "opt.age.below18"], ["2", "opt.age.18_35"], ["3", "opt.age.36
 const GENDER = [["1", "opt.gender.male"], ["2", "opt.gender.female"], ["3", "opt.gender.other"]];
 const INCOME = [["1", "opt.income.below2"], ["2", "opt.income.2to5"], ["3", "opt.income.above5"]];
 const OCC = [["1", "opt.occ.student"], ["2", "opt.occ.farmer"], ["3", "opt.occ.govt"], ["4", "opt.occ.other"]];
-const STATES = ["", "Bihar", "Delhi", "Gujarat", "Karnataka", "Kerala", "Madhya Pradesh",
-  "Maharashtra", "Rajasthan", "Tamil Nadu", "Uttar Pradesh", "West Bengal"];
 
 const verdictBadge = (v) =>
   v === "eligible" ? ["badge-ok", "badge.eligible"]
@@ -71,7 +70,7 @@ export default function RelativeCheckModal({ onClose }) {
               <label className="block col-span-2">
                 <span className="label text-xs">{t("login.state")}</span>
                 <select className="field mt-1 !py-2" value={f.state} onChange={set("state")}>
-                  {STATES.map((s) => <option key={s} value={s}>{s || t("login.selectState")}</option>)}
+                  {["", ...STATES].map((s) => <option key={s} value={s}>{s || t("login.selectState")}</option>)}
                 </select>
               </label>
             </div>
@@ -92,6 +91,7 @@ export default function RelativeCheckModal({ onClose }) {
                         <div>
                           <div className="font-semibold text-sm text-[var(--ink)]">{s.name}</div>
                           <div className="text-xs text-[var(--muted)]">{s.category}</div>
+                          {s.to_check?.map((c) => <div key={c} className="text-xs text-[var(--body)] mt-1">Check: {c}</div>)}
                         </div>
                         <span className={`badge ${cls} shrink-0`}>{t(labelKey)}</span>
                       </div>

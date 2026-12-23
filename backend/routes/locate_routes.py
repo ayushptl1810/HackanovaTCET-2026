@@ -10,14 +10,19 @@ Uses the free, fast India Post pincode API (no key, no scraping). This powers a
 helpline. Results are cached in-process to keep it snappy.
 """
 
+import asyncio
 import logging
 import time
 from typing import Dict, List
 
 import requests
 from fastapi import APIRouter, HTTPException, Query
+from starlette.concurrency import run_in_threadpool
+
+from services.csc_locator_service import get_csc_by_pincode
 
 logger = logging.getLogger(__name__)
+_csc_lock = asyncio.Lock()
 
 locate_router = APIRouter(prefix="/api", tags=["locate"])
 
@@ -53,10 +58,21 @@ async def locate(pincode: str = Query(..., min_length=6, max_length=6)):
 
     offices: List[dict] = block["PostOffice"]
     first = offices[0]
+    # Real Common Service Centres first; post offices only if that lookup fails.
+    async with _csc_lock:          # one headless browser at a time
+        found = await run_in_threadpool(get_csc_by_pincode, pincode)
     centres = [
         {
+            "name": c["address"] if c.get("address") not in (None, "", "N/A") else c["name"],
+            "type": f"Common Service Centre · {c['name']}",
+            "district": first.get("District", ""),
+            "state": first.get("State", ""),
+        }
+        for c in found
+    ] or [
+        {
             "name": o.get("Name", ""),
-            "type": o.get("BranchType", "Service point"),
+            "type": f"Post office ({o.get('BranchType', 'service point')})",
             "district": o.get("District", ""),
             "state": o.get("State", ""),
         }

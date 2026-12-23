@@ -1,0 +1,2482 @@
+{
+ "apy": {
+  "gender": null,
+  "age_min": 18,
+  "age_max": 40,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be between 18 and 40 years old at the time of joining.",
+   "Applicant must have an active bank or post office savings account for auto‑debit of contributions."
+  ],
+  "documents": [
+   "KYC details from active Bank/Post Office Savings account"
+  ]
+ },
+ "am-gris": {
+  "gender": null,
+  "age_min": 18,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "student"
+  ],
+  "groups": [],
+  "conditions": [
+   "Must be a 3rd‑year full‑time B.E/B.Tech undergraduate student in an AICTE‑approved institution.",
+   "Must have a minimum 85% CGPA/GPA in the 2nd year.",
+   "Must be able to spend 12 weeks between May and September in Canada and demonstrate oral and written fluency in English or French."
+  ],
+  "documents": [
+   "Official yearly transcripts",
+   "Curriculum Vitae (CV)",
+   "Reference letter and project rationale",
+   "Other documents as required by MITACS GRI Portal",
+   "Internship feedback form"
+  ]
+ },
+ "bsrs": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "other"
+  ],
+  "groups": [],
+  "conditions": [
+   "The applicant must be a Reader, Associate Professor or Professor in Science and Technology, having supervised at least 15 PhDs in Basic Sciences (or 10 in Engin",
+   "They must have a cumulative publication impact factor above 50 and have acted as Principal Investigator on at least three sponsored research projects in the pas",
+   "Application must be submitted within one year of superannuation and the applicant must not hold any administrative responsibilities during the fellowship."
+  ],
+  "documents": [
+   "Award Letter",
+   "Joining Report",
+   "Photograph",
+   "Aadhaar Card",
+   "University Certification of facilities and superannuation date",
+   "University Undertaking Form",
+   "Bank Account Details"
+  ]
+ },
+ "dcpf": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "The applicant must be a highly qualified superannuated professional in their field.",
+   "The applicant must be an acknowledged leader or expert actively engaged in research and development.",
+   "The applicant must have contributed to societal development through excellent fieldwork."
+  ],
+  "documents": [
+   "Letter of Acceptance",
+   "3-5 day schedule to Deliver lectures throughout the year",
+   "Bank account details including IFSC code"
+  ]
+ },
+ "affdf": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "ex-servicemen families"
+  ],
+  "conditions": [
+   "Disability must be 50% or more after retirement",
+   "Applicant must not be covered under any similar Army/Navy/Air Force scheme",
+   "Application must be recommended by the respective Zila Sainik Board"
+  ],
+  "documents": [
+   "Complete Discharge Book/Document/Certificate",
+   "ESM Identity Card",
+   "Documentary evidence of nature of activity in which disabled",
+   "Disability Certificate from Armed Forces Medical Authority",
+   "Financial estimate for a modified scooter from authorized dealer",
+   "Bank account details (PNB/SBI) with IFS code"
+  ]
+ },
+ "acandabc": {
+  "gender": null,
+  "age_min": 18,
+  "age_max": 60,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be between 18 and 60 years old.",
+   "Applicant must hold a graduate, diploma or post‑graduate qualification in agriculture or allied subjects with the required minimum marks and course content perc",
+   "The qualification must be from a recognized university, SAU, ICAR/UGC approved institution or approved by the Department of Agriculture & Cooperation."
+  ],
+  "documents": [
+   "Applicant Aadhaar Number",
+   "Email ID",
+   "Latest Educational Qualification",
+   "Applicant's Bank Account Details",
+   "Applicant photo",
+   "Aadhaar enrolment ID slip",
+   "Voter Identity Card",
+   "PAN"
+  ]
+ },
+ "sak-dip": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 800000,
+  "occupations": [
+   "student"
+  ],
+  "groups": [
+   "people with disabilities"
+  ],
+  "conditions": [
+   "Must be admitted to the first year of a diploma program or the second year via lateral entry in an AICTE‑approved institution",
+   "Must have a disability of at least 40%",
+   "Family income must not exceed ₹8 lakh per annum"
+  ],
+  "documents": [
+   "Aadhaar",
+   "SSC/10th certificate & mark sheet",
+   "HSC/12th certificate & mark sheet",
+   "ITI certificate & mark sheet",
+   "Diploma certificate & mark sheet",
+   "Category Certificate (if applicable)",
+   "Study/Bonafide Certificate (Appendix‑I)",
+   "Annual Family Income Certificate (Appendix‑II)"
+  ]
+ },
+ "sak-deg": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 800000,
+  "occupations": null,
+  "groups": [
+   "people with disabilities"
+  ],
+  "conditions": [
+   "Applicant must be admitted to the first year of a degree program or second year by lateral entry in an AICTE‑approved institution",
+   "Disability must be at least 40%",
+   "Family income must not exceed Rs 8 lakh per annum"
+  ],
+  "documents": [
+   "Aadhaar",
+   "SSC/10th certificate and mark sheet",
+   "HSC/12th certificate and mark sheet",
+   "ITI certificate and mark sheet (if lateral entry for diploma)",
+   "Diploma certificate and mark sheet (if lateral entry for degree)",
+   "Category Certificate (if applicable)",
+   "Study/Bonafide Certificate",
+   "Annual Family Income Certificate"
+  ]
+ },
+ "ai-tgses": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "student"
+  ],
+  "groups": [],
+  "conditions": [
+   "The applicant must be a pre-final/final year B.E./B.Tech student, an integrated M.Tech student, a first/second-year M.E./M.Tech student, an MS Research or M.Sc.",
+   "The degree must be pursued at an AICTE‑approved engineering institution and the applicant must have secured a minimum of 7 CGPA or 65% in the previous year’s an",
+   "The applicant must hold a letter of acceptance for presenting a research paper at an international conference, seminar, symposium, workshop or exhibition."
+  ],
+  "documents": [
+   "Curriculum Vitae",
+   "Passport Size Photograph",
+   "Letter of Acceptance from organizers",
+   "Abstract/Full text of paper",
+   "Project Impact brief",
+   "Expected Outcome brief",
+   "Certificate copy",
+   "Endorsement by Head of Institution"
+  ]
+ },
+ "affdf-serious-disease-treatment": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "ex-servicemen families"
+  ],
+  "conditions": [
+   "Applicant must be a non‑pensioner ex‑serviceman or his widow",
+   "Applicant must not be a member of ECHS or be availing AFMS facilities",
+   "Applicant must be recommended by the respective Zila Sainik Board"
+  ],
+  "documents": [
+   "Service Discharge Book/Documents",
+   "Photocopy of ESM/widow I Card",
+   "Original medical bills countersigned by doctor",
+   "Hospital admission and discharge report countersigned by authority",
+   "Certificate of no other government reimbursement",
+   "Bank account details (PNB/SBI) with IFS code"
+  ]
+ },
+ "aicte-ssss": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 800000,
+  "occupations": [
+   "student"
+  ],
+  "groups": [],
+  "conditions": [
+   "The applicant must be currently enrolled in an AICTE‑approved institution at degree or diploma level in regular mode (1st‑4th year).",
+   "The applicant must not be a recipient of any Central, State or AICTE‑sponsored scholarship.",
+   "The applicant must be an orphan, or have one or both parents deceased due to COVID‑19, or be a ward of a martyr from the Armed Forces or Central Paramilitary Fo"
+  ],
+  "documents": [
+   "Death Certificate(s) of parent(s) (or Tehsildar/SDM certificate for orphans)",
+   "Bonafide Certificate from the institution",
+   "10+2/equivalent mark sheet (for degree students)",
+   "10th mark sheet (for diploma students)",
+   "Category Certificate (SC/ST/OBC‑NCL)",
+   "Income Certificate stating family income < ₹8,00,000 (if one parent alive)"
+  ]
+ },
+ "otsdfpc": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [],
+  "documents": [
+   "Aadhaar",
+   "Proof of residence in PoK or Chhamb",
+   "Aadhaar seeded bank account details"
+  ]
+ },
+ "csss-cus": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 450000,
+  "occupations": null,
+  "groups": [
+   "people with disabilities",
+   "scheduled castes",
+   "scheduled tribes",
+   "backward classes"
+  ],
+  "conditions": [
+   "Applicant must be above the 80th percentile in the Class 12 board examination for the relevant stream.",
+   "Applicant must be enrolled in a regular degree course at a college/institution recognized by AICTE or the appropriate regulatory body.",
+   "For each year of study the applicant must obtain at least 50% marks and maintain a minimum of 75% attendance."
+  ],
+  "documents": [
+   "12th Mark Sheet",
+   "Family Income Certificate",
+   "Category/Caste Certificate",
+   "Disability Certificate",
+   "Previous Year Mark Sheet",
+   "Aadhaar Seeded Bank Account"
+  ]
+ },
+ "css-nos-st": {
+  "gender": null,
+  "age_min": null,
+  "age_max": 38,
+  "income_max": 600000,
+  "occupations": null,
+  "groups": [
+   "scheduled tribes"
+  ],
+  "conditions": [
+   "Applicant must belong to a Scheduled Tribe (ST) or PVTG.",
+   "Applicant must be pursuing a post‑graduate course (Master, Ph.D., or Post‑Doctoral Research) at a foreign institute/university and have at least 55% marks in th",
+   "Applicant must be the only child in the family to have availed this scholarship and meet the family income ceiling of ₹6,00,000 (unless an orphan supported by a"
+  ],
+  "documents": [
+   "Profile/Personal Photo",
+   "Date of Birth Certificate (10th Marksheet)",
+   "Family Income Certificate",
+   "Master/Ph.D./Graduation Marksheet with conversion formula",
+   "ST Certificate",
+   "PVTG Certificate (if applicable)",
+   "Copy of latest Tax Assessment (ITR/Form‑16)",
+   "Admission or Offer Letter"
+  ]
+ },
+ "pre-sc": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 250000,
+  "occupations": [
+   "student"
+  ],
+  "groups": [
+   "scheduled castes"
+  ],
+  "conditions": [
+   "The applicant must be a student studying in Class 9 or Class 10.",
+   "The applicant must belong to the Scheduled Caste category.",
+   "The total annual income of the parents/guardian must not exceed ₹2.5 lakh."
+  ],
+  "documents": [
+   "Aadhaar",
+   "Application form",
+   "Photograph with signature",
+   "Self‑attested certificates",
+   "Caste certificate",
+   "Income declaration (self‑employed)",
+   "Income certificate (employed)",
+   "Consolidated income certificate"
+  ]
+ },
+ "cuy": {
+  "gender": null,
+  "age_min": 18,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be an Indian citizen aged 18 or above.",
+   "Applicant must set up a project related to coir fibre, yarn or products.",
+   "Applicant must not have previously received any government subsidy for the same purpose."
+  ],
+  "documents": [
+   "Prescribed Application Form",
+   "Title Deed",
+   "Coir Industry Experience Proof",
+   "Coir Board Training Proof",
+   "Machinery Invoice",
+   "Industrial Establishment Certificate",
+   "Chartered Engineer Certified Plan",
+   "Project Profile"
+  ]
+ },
+ "ay": {
+  "gender": null,
+  "age_min": 17,
+  "age_max": 23,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be a citizen of India.",
+   "Applicant must meet the educational, physical and medical standards set by the Indian Army, Navy or Air Force.",
+   "Applicant must submit a written pledge stating they were not involved in violent protests against the Agnipath scheme."
+  ],
+  "documents": [
+   "Aadhaar Card",
+   "Proof of Address",
+   "Highest Educational Qualification Certificate",
+   "Medical Category Certificate",
+   "Passport-size Photograph",
+   "Domicile Certificate",
+   "Written Pledge"
+  ]
+ },
+ "cbssc-msy": {
+  "gender": "female",
+  "age_min": 18,
+  "age_max": 55,
+  "income_max": 300000,
+  "occupations": null,
+  "groups": [
+   "scheduled castes",
+   "scheduled tribes",
+   "backward classes"
+  ],
+  "conditions": [
+   "Applicant must be a woman aged between 18 and 55 years",
+   "Family annual income must be less than three lakh rupees",
+   "Applicant should be from a low‑income family or belong to SC, ST or OBC category and intend to start her own business or an income‑generating activity"
+  ],
+  "documents": [
+   "Address Proof",
+   "Identity Proof",
+   "SHG membership ID",
+   "Caste Certificate",
+   "Income Certificate",
+   "Aadhaar Card",
+   "Bank Account details",
+   "Recent Passport Size Photographs"
+  ]
+ },
+ "cbssc-tl": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "scheduled castes"
+  ],
+  "conditions": [],
+  "documents": [
+   "Aadhaar Card",
+   "Income certificate",
+   "Caste certificate",
+   "Bank account statement"
+  ]
+ },
+ "cccsaw": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "other"
+  ],
+  "groups": [
+   "weavers and artisans"
+  ],
+  "conditions": [],
+  "documents": [
+   "Aadhaar Card",
+   "Proof of Registration with Handicrafts and Handloom Department",
+   "Bank Details"
+  ]
+ },
+ "ddugku": {
+  "gender": null,
+  "age_min": 15,
+  "age_max": 45,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "people with disabilities",
+   "minority communities",
+   "below poverty line households",
+   "registered workers",
+   "scheduled tribes"
+  ],
+  "conditions": [
+   "Applicant must be a rural youth aged 15‑35, with the upper limit extended to 45 for women, PVTG, PwD, transgender and other special groups.",
+   "Applicant must belong to a poor household as shown by BPL/AAY/SECC card or similar poverty‑line documentation.",
+   "If claiming the MGNREGA route, the household must have completed at least 15 days of MGNREGA work in the previous financial year."
+  ],
+  "documents": [
+   "Proof of Identity",
+   "Proof of Age",
+   "BPL Card",
+   "MGNREGA Card",
+   "RSBY Card",
+   "AAY Card",
+   "SHG Identification",
+   "Disability Certificate"
+  ]
+ },
+ "day-nrlm": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "The SHG must have been actively operating for at least the last 6 months as per its books of account.",
+   "It must regularly hold meetings, save, inter‑loan, repay on time and maintain up‑to‑date accounts (Panchasutras).",
+   "If previously defunct, it must be revived and remain active for a minimum of 3 months."
+  ],
+  "documents": [
+   "Aadhar Number",
+   "Proof of Identity",
+   "Proof of Residence",
+   "Voter ID Card",
+   "Passport Size Photo"
+  ]
+ },
+ "ddskpdfs": {
+  "gender": null,
+  "age_min": null,
+  "age_max": 35,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must hold a doctorate degree in the relevant subject.",
+   "Only unemployed Ph.D. candidates are eligible for the fellowship.",
+   "Upper age limit is 35 years, with age relaxation for SC/ST/OBC/Women as per government norms."
+  ],
+  "documents": [
+   "Aadhaar Card",
+   "Educational Qualification Certificates",
+   "Proof of age",
+   "Bank account details",
+   "Community/caste certificate (if applicable)",
+   "Joining Report with Award Letter",
+   "Continuation Certificate",
+   "Contingency Utilization Certificate"
+  ]
+ },
+ "ddskrgnrfm": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be a newly appointed Assistant Professor on a permanent post in a university or eligible institution.",
+   "Applicant must hold a Ph.D. and have at least five research papers published in internationally reputed journals.",
+   "Application must be submitted within two years of joining the post."
+  ],
+  "documents": [
+   "Passport-size photograph and signature",
+   "Research proposal",
+   "Research abstract",
+   "Signed application form"
+  ]
+ },
+ "dsrupdf": {
+  "gender": null,
+  "age_min": null,
+  "age_max": 35,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "people with disabilities",
+   "scheduled castes",
+   "scheduled tribes",
+   "backward classes"
+  ],
+  "conditions": [
+   "Applicant must be an unemployed candidate who has been awarded a Ph.D. (or provisional certificate) in the relevant discipline.",
+   "Applicant must be below 35 years of age (with a 5‑year relaxation for SC/ST/OBC‑Non‑Creamy, women, PWD and transgender).",
+   "General candidates need at least 55% marks at postgraduate level (5% relaxation for reserved categories) and must not have previously received a UGC post‑doctor"
+  ],
+  "documents": [
+   "Passport‑size photograph",
+   "Signature image",
+   "Complete research proposal",
+   "Research abstract",
+   "Signed HoD/Registrar form"
+  ]
+ },
+ "ef": {
+  "gender": null,
+  "age_min": null,
+  "age_max": 70,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be a superannuated teacher with a record of quality research and publications.",
+   "Applicant must submit a well‑defined, time‑bound action plan to be completed within two years or until age 70, whichever is earlier."
+  ],
+  "documents": [
+   "Aadhaar Card",
+   "Undertaking Certificate",
+   "Copy of the Award Letter and Joining Report",
+   "Continuation Certificate",
+   "Form for submitting accounts of contingency grants",
+   "Utilization certificate"
+  ]
+ },
+ "fanf-pwd": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 300000,
+  "occupations": null,
+  "groups": [
+   "people with disabilities"
+  ],
+  "conditions": [
+   "Disability percentage must be 40% or more.",
+   "Applicant must not have participated in a similar event before.",
+   "Applicant must have high support needs as recommended by the State Assessment Board."
+  ],
+  "documents": [
+   "Certificate of Registration",
+   "Memorandum of Association of the Organization",
+   "PAN/TAN/GST Number",
+   "Copy of valid permanent certificate of disability",
+   "Certificate showing winning of medals or achievement in fine arts",
+   "Invitation from the organizer of National/International event",
+   "Copy of the recommendations of the Assessment Board",
+   "Certificate from the State Government confirming no assistance was possible"
+  ]
+ },
+ "fesmwpnie": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be a medal winner or participant in national or international sports events.",
+   "Applicant must be enrolled in a university, institution or college covered under UGC sections 2(f), 12(b), deemed universities, government‑funded institutions o",
+   "Applicant must submit the prescribed application and a certified participation/medal certificate."
+  ],
+  "documents": [
+   "Application form in prescribed format",
+   "Certificate of participation/medal (attested by Registrar/Principal)",
+   "Statement of selected students and scholarship receipt (submitted by institution)",
+   "Progress report after first year (submitted by institution)",
+   "Utilization certificate for previous grant (submitted by institution)",
+   "Justification certificate for continuation of scholarship (submitted by Director/Head of Department)"
+  ]
+ },
+ "smile": {
+  "gender": "transgender",
+  "age_min": 18,
+  "age_max": 60,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must hold a transgender certificate issued through the National Portal for Transgender Persons.",
+   "Applicant must be aged between 18 and 60 years and be unemployed, not engaged in sex work or beggary.",
+   "Applicant must not be involved in any productive commercial activity."
+  ],
+  "documents": [
+   "Transgender certificate",
+   "Identity card",
+   "Hospital certificate (if sex change)"
+  ]
+ },
+ "gpaiscw": {
+  "gender": null,
+  "age_min": 14,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "other"
+  ],
+  "groups": [
+   "people with disabilities"
+  ],
+  "conditions": [
+   "Applicant must be a disabled coir worker or the nominee of a disabled/deceased coir worker.",
+   "If the applicant is a disabled coir worker, the disability percentage must be at least 40%.",
+   "If the applicant is a disabled coir worker, they must be at least 14 years old."
+  ],
+  "documents": [
+   "Death certificate",
+   "Police report/FIR",
+   "Post‑mortem report",
+   "Certificate from Coir society or board officer",
+   "Disability certificate from registered medical practitioner"
+  ]
+ },
+ "igndps": {
+  "gender": null,
+  "age_min": 18,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "people with disabilities",
+   "below poverty line households"
+  ],
+  "conditions": [
+   "Applicant must be a resident of India.",
+   "Disability must be 80% or more, including dwarfism.",
+   "Applicant must be 18 years of age or older."
+  ],
+  "documents": [
+   "BPL Card",
+   "Aadhaar Card",
+   "Age Proof (birth certificate, school certificate, ration card or EPIC)",
+   "Disability Certificate (issued by Chief Medical Officer, CHC or PHC)",
+   "Passport Size Photograph"
+  ]
+ },
+ "ignwps": {
+  "gender": "female",
+  "age_min": 40,
+  "age_max": 79,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "below poverty line households"
+  ],
+  "conditions": [
+   "Applicant must be a widow",
+   "Applicant must be aged between 40 and 79 years",
+   "Applicant must belong to a below‑poverty‑line household"
+  ],
+  "documents": [
+   "Death Certificate of husband",
+   "BPL Card",
+   "Age Proof"
+  ]
+ },
+ "jjm": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be a household located in rural India."
+  ],
+  "documents": [
+   "Voter ID",
+   "Passport",
+   "Driving License",
+   "Ration Card",
+   "Aadhaar Card"
+  ]
+ },
+ "jssk": {
+  "gender": "female",
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be a pregnant woman.",
+   "Applicant must be admitted in a government health facility."
+  ],
+  "documents": [
+   "Aadhaar Number",
+   "Address proof",
+   "Domicile certificate",
+   "Ration card",
+   "Janani Suraksha Card"
+  ]
+ },
+ "jrfrafn": {
+  "gender": null,
+  "age_min": null,
+  "age_max": 45,
+  "income_max": null,
+  "occupations": [
+   "student",
+   "govt"
+  ],
+  "groups": [],
+  "conditions": [
+   "For JRF, candidates must hold a high‑class master’s degree with a second‑class bachelor’s degree, or a second‑class master’s degree with a first‑class bachelor’",
+   "For RA, candidates must possess a doctorate degree, published research work, and evidence of independent research.",
+   "Age must not exceed 35 for male JRF applicants, 40 for female JRF applicants, 40 for male RA applicants, and 45 for female RA applicants."
+  ],
+  "documents": [
+   "Proof of Nationality",
+   "Proof of Identity",
+   "Proof of Age",
+   "Proof of Address",
+   "Proof of Educational Qualifications"
+  ]
+ },
+ "jrfst": {
+  "gender": null,
+  "age_min": null,
+  "age_max": 45,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "scheduled castes",
+   "scheduled tribes"
+  ],
+  "conditions": [
+   "Applicant must have a master's degree (M.E./M.Tech) in engineering, technology or pharmacy with at least 55% marks.",
+   "Age must not exceed 40 years as on 1 July of the award year (extendable to 45 years for women and SC/ST candidates).",
+   "Applicant must hold a valid M.E./M.Tech degree."
+  ],
+  "documents": [
+   "Application Form",
+   "Aadhaar",
+   "Proof of Date of Birth",
+   "Proof of Address",
+   "Educational Qualification Certificates",
+   "Head of Department Certificate",
+   "Abstract of Proposed Research",
+   "Employment Status Proof"
+  ]
+ },
+ "jrfshss": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "The candidate must have qualified the NET‑JRF or the UGC‑CSIR Joint Test.",
+   "The candidate must register for an M.Phil or Ph.D. programme in a recognized university/college within two years of the result declaration, award letter issuanc",
+   "The candidate must be a student pursuing the postgraduate research programme."
+  ],
+  "documents": [
+   "Aadhaar Number",
+   "Duly Filled Application Form",
+   "Score Card of NET‑JRF or UGC‑CSIR Joint Test",
+   "Proof of Address",
+   "Proof of Educational Qualifications",
+   "Physical Disability Certificate (if applicable)",
+   "Bank Details",
+   "UGC Award Letter"
+  ]
+ },
+ "ksdcs": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "The applicant must be a pass‑out trainee or ex‑trainee from a departmental training centre run by the Handicrafts & Handloom Department.",
+   "The applicant must have an Aadhaar‑linked bank account."
+  ],
+  "documents": [
+   "Aadhaar Number",
+   "Bank Details",
+   "Domicile Certificate",
+   "Proof of Identity",
+   "Proof of Age/DOB",
+   "Proof of Latest Educational Qualification",
+   "Proof of Training Received",
+   "Registration Card (Handicrafts & Handloom Department)"
+  ]
+ },
+ "kkjby": {
+  "gender": null,
+  "age_min": 18,
+  "age_max": 59,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be a Khadi Artisan (Khadi Karigar).",
+   "Applicant must belong to an approved vocation/occupation group.",
+   "The applicant’s group must have at least 25 members."
+  ],
+  "documents": [
+   "Proof of Age",
+   "Proof of Income (Income Certificate)",
+   "Proof of Occupation",
+   "Aadhaar",
+   "Bank Details (Aadhaar Seeded)",
+   "Death Certificate / Certificate of Disability"
+  ]
+ },
+ "ky-smsp": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "farmer"
+  ],
+  "groups": [],
+  "conditions": [
+   "The applicant must be a Small or Marginal Farmer."
+  ],
+  "documents": [
+   "Copy of farmer B1 khasra / loan book",
+   "Aadhaar Number",
+   "Copy of the Bank Passbook"
+  ]
+ },
+ "lbs": {
+  "gender": "female",
+  "age_min": null,
+  "age_max": null,
+  "income_max": 75000,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "The girl child must be born on or after 01/04/2015.",
+   "The parents/guardians must have an annual family income below ₹75,000.",
+   "The girl child and her family must be residents of Jammu & Kashmir."
+  ],
+  "documents": [
+   "Application Form",
+   "Sanction Letter from CDPO",
+   "Parents/Guardian Identity Proof",
+   "Parents/Guardian Address Proof",
+   "Domicile Certificate",
+   "Girl Child Birth Certificate",
+   "Girl Child Aadhaar Number",
+   "Bank Account Passbook Copy"
+  ]
+ },
+ "lbssf-els": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "other"
+  ],
+  "groups": [
+   "safai karamcharis"
+  ],
+  "conditions": [
+   "Applicant must be a Safai Karamchari, waste picker, identified manual scavenger or a dependent of such a person.",
+   "If not listed as a manual scavenger by the state, the applicant must provide a certificate from a designated government officer.",
+   "Co‑operative societies or associations formed by the target group are also eligible."
+  ],
+  "documents": [
+   "Aadhaar Card",
+   "Income certificate",
+   "Caste certificate",
+   "Bank account statement",
+   "Educational Certificates"
+  ]
+ },
+ "lbssf-gtl": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "other"
+  ],
+  "groups": [
+   "safai karamcharis"
+  ],
+  "conditions": [
+   "Applicant must be a Safai Karamchari (including wastepicker) or a dependent of one.",
+   "If identified as a Manual Scavenger, the applicant must be listed in the final state‑wise manual scavenger list.",
+   "If not listed, the applicant must obtain a certificate from the designated local authority."
+  ],
+  "documents": [
+   "Aadhaar Card",
+   "Occupation Certificate"
+  ]
+ },
+ "lbssk-sms": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "safai karamcharis"
+  ],
+  "conditions": [
+   "Applicant must be a registered co‑operative society of the Safai Karamcharis target group or a legally constituted association/firm promoted by that group",
+   "If not a society, the applicant must produce a certificate from a designated government officer as listed",
+   "Manual scavengers identified in the official survey list are exempt from providing a certificate"
+  ],
+  "documents": [
+   "Aadhaar Card",
+   "Occupation Certificate"
+  ]
+ },
+ "lbssk-spuct": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "other"
+  ],
+  "groups": [
+   "safai karamcharis"
+  ],
+  "conditions": [
+   "Applicant must be a Safai Karamchari, manual scavenger, or their dependent identified under the National Scheme for Liberation & Rehabilitation of Scavengers (N",
+   "If identified as a manual scavenger in a state/UT survey list, no additional certificate is required."
+  ],
+  "documents": [
+   "Proof of identity",
+   "Proof of age",
+   "Project proposal",
+   "Proof of occupation as Safai Karamchari or manual scavenger",
+   "Other specified documents"
+  ]
+ },
+ "lbssk-suy": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "safai karamcharis"
+  ],
+  "conditions": [
+   "Applicant must be a registered co‑operative society or a legally constituted association/firm of the target group",
+   "If not a manual scavenger listed by the state survey, the applicant must provide a certificate from the specified government officer",
+   "The applicant must obtain an occupation certificate for Safai Karamcharis or their dependants"
+  ],
+  "documents": [
+   "Pan Card",
+   "Work Assurance Letter",
+   "Work report",
+   "Address Proof",
+   "3 Quotation of Equipments",
+   "Occupation Certificate"
+  ]
+ },
+ "mdoc": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "scheduled tribes"
+  ],
+  "conditions": [
+   "The applicant must be a Madhyamik failed student belonging to a Scheduled Tribe.",
+   "The applicant must be enrolled in a recognized NGO coaching centre for Madhyamik dropout coaching."
+  ],
+  "documents": [
+   "Aadhaar Number",
+   "Caste Certificate",
+   "Marksheet of the Latest Educational Qualification",
+   "Domicile Certificate",
+   "Parent's Income Certificate"
+  ]
+ },
+ "mgnrega": {
+  "gender": null,
+  "age_min": 18,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be at least 18 years old.",
+   "Applicant must be residing in a rural area."
+  ],
+  "documents": [
+   "Photograph of Applicant",
+   "Name, Age, and Gender of all NREGA Job Card Applicants from the applicant’s household",
+   "Name of Village, Gram Panchayat, Block",
+   "Proof of Identity (Ration card, Voter ID Card, Aadhaar, PAN)",
+   "Details of beneficiary status for SC / ST / Indira Awaas Yojana (IAY) / Land Reform (LR)",
+   "Specimen Signature / Thumb impression"
+  ]
+ },
+ "mdiis": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "student"
+  ],
+  "groups": [],
+  "conditions": [
+   "The applicant must be an Indian student.",
+   "The applicant must be pursuing studies at a recognized university in India.",
+   "The applicant must have secured at least 60% marks in the last degree or certificate examination."
+  ],
+  "documents": [
+   "Recent Photograph",
+   "Signature",
+   "10th Class Certificate",
+   "12th Class Certificate",
+   "Additional Mark Sheets",
+   "Recommendation Letter from the Sponsoring Institute"
+  ]
+ },
+ "nbcfdc-gls": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 500000,
+  "occupations": null,
+  "groups": [
+   "backward classes"
+  ],
+  "conditions": [],
+  "documents": [
+   "Proof of Identity (Aadhaar card)",
+   "Relevant Caste Certificate",
+   "Passport size Photograph",
+   "Certificate of Income issued by Competent Authority",
+   "Antyodaya Anna Yojana (AAY) Card",
+   "Below Poverty Line (BPL) Card",
+   "Annual family income certificate (self‑certified)",
+   "Self‑certification endorsed by Branch Manager"
+  ]
+ },
+ "nsap-ignoaps": {
+  "gender": null,
+  "age_min": 60,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "below poverty line households"
+  ],
+  "conditions": [
+   "Applicant must be a citizen of India."
+  ],
+  "documents": [
+   "Application Form",
+   "Domicile Certificate",
+   "Residential Proof",
+   "Age Proof",
+   "Aadhar Number",
+   "Bank Passbook",
+   "Ration Card",
+   "Affidavit"
+  ]
+ },
+ "naps": {
+  "gender": null,
+  "age_min": 14,
+  "age_max": 35,
+  "income_max": null,
+  "occupations": [
+   "student"
+  ],
+  "groups": [],
+  "conditions": [
+   "Applicant must have updated Aadhaar number and completed e‑KYC on the apprenticeship portal.",
+   "Applicant must be between 14 and 35 years old at the time of registration (18 years minimum for hazardous trades).",
+   "Applicant must be enrolled in a skill development programme or transitioning from academia to workplace."
+  ],
+  "documents": [
+   "Aadhaar Card",
+   "Trade specific documents"
+  ]
+ },
+ "nfbs": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "below poverty line households"
+  ],
+  "conditions": [
+   "The applicant must be a citizen of India.",
+   "The applicant must be the succeeding primary breadwinner of the family after the primary breadwinner’s death.",
+   "The deceased primary breadwinner must have been aged between 18 and 60 years at the time of death."
+  ],
+  "documents": [
+   "Death Certificate",
+   "Proof of Identity",
+   "Proof of Address",
+   "BPL Card / Ration Card",
+   "Family ID / Member ID",
+   "Proof of Age",
+   "AADHAAR Seeded Bank Account Details",
+   "Passport Size Photo"
+  ]
+ },
+ "nfandshests": {
+  "gender": null,
+  "age_min": null,
+  "age_max": 36,
+  "income_max": null,
+  "occupations": [
+   "student"
+  ],
+  "groups": [
+   "scheduled tribes"
+  ],
+  "conditions": [
+   "Applicant must belong to the Scheduled Tribes community",
+   "Maximum age is 36 years as of 1 July of the award year",
+   "Applicant must not be receiving any other Centre/State scholarship for the same study"
+  ],
+  "documents": [
+   "Profile Photo",
+   "Date of Birth Proof",
+   "Post‑Graduation Marksheet",
+   "Conversion factor formulae certificate",
+   "ST certificate",
+   "PWD Certificate",
+   "PVTG Certificate",
+   "Bonafede Certificate of admission/joining for Ph.D./Integrated M.Phil.+ Ph.D."
+  ]
+ },
+ "nfos": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "student"
+  ],
+  "groups": [
+   "backward classes"
+  ],
+  "conditions": [
+   "Must be a regular full‑time M.Phil or Ph.D. student in a recognized university/institution",
+   "Must have qualified UGC‑NET‑JRF or CSIR‑NET‑JRF examination",
+   "Employees of universities, colleges or government bodies are excluded"
+  ],
+  "documents": [
+   "Aadhaar Number",
+   "Caste Certificate",
+   "Parent’s Annual Income Certificate",
+   "Passport-size Photograph and Signature",
+   "Mark-sheet of Masters Degree",
+   "Declaration/Certificate from Head of Department/Institution",
+   "Proof of Physical Disability (if required)",
+   "Bank Details"
+  ]
+ },
+ "nmmss": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 350000,
+  "occupations": [
+   "student"
+  ],
+  "groups": [],
+  "conditions": [
+   "The student must have at least 55% marks in the Class VII examination (relaxed by 5% for SC/ST students).",
+   "The student must pass both the MAT and SAT with an aggregate of at least 40% marks (32% for SC/ST students).",
+   "The student must be studying as a regular student in a government, government‑aided or local‑body school."
+  ],
+  "documents": [
+   "Aadhaar Card",
+   "Educational Certificates/marksheet",
+   "Caste Certificate",
+   "Income Certificate of Parents",
+   "Disability Certificate (if applicable)",
+   "Domicile Certificate",
+   "Bank account details",
+   "Other supporting documents"
+  ]
+ },
+ "nos-sc": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 800000,
+  "occupations": [
+   "student"
+  ],
+  "groups": [
+   "scheduled castes",
+   "weavers and artisans"
+  ],
+  "conditions": [
+   "The applicant must have an admission offer for a master’s or Ph.D. programme at a foreign university.",
+   "The applicant must have secured at least 60% marks in the qualifying examination.",
+   "The family’s total annual income must not exceed ₹8 lakh."
+  ],
+  "documents": [
+   "10th Board Certificate",
+   "Caste Certificate",
+   "Qualifying Degree Certificate",
+   "Mark sheet",
+   "Foreign University Admission Letter",
+   "Family Income Certificate",
+   "Aadhaar",
+   "Employer NOC"
+  ]
+ },
+ "nps-tsep": {
+  "gender": null,
+  "age_min": 18,
+  "age_max": 40,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be a Laghu Vyapari or self‑employed person such as shop owner, trader, mill owner, broker, hotel or restaurant owner.",
+   "Applicant must have a savings bank account in their own name.",
+   "Applicant must possess an Aadhaar card or Aadhaar number."
+  ],
+  "documents": [
+   "Aadhaar Card",
+   "Savings Bank Account or Jan Dhan Bank Account Details",
+   "IFSC Code",
+   "Bank Passbook/Cheque Leaf/Bank Statement",
+   "GSTIN (if turnover > ₹40,00,000)",
+   "Self‑Declaration Document for Annual Turnover Income"
+  ]
+ },
+ "nsigse": {
+  "gender": "female",
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "scheduled castes",
+   "scheduled tribes"
+  ],
+  "conditions": [
+   "Applicant must be a girl child.",
+   "Must have passed class 8th from Kasturba Gandhi Balika Vidyalayas.",
+   "Must be enrolled in class 9th in a State/UT Government, Government‑aided or local body school for the academic year 2008‑09 onward."
+  ],
+  "documents": [
+   "Aadhaar card",
+   "Domicile Certificate",
+   "Parents' income certificate",
+   "Class 10th scorecard",
+   "School continuation certificate",
+   "Fees receipts",
+   "Bank account proof",
+   "Disability certificate (if applicable)"
+  ]
+ },
+ "nswf": {
+  "gender": null,
+  "age_min": null,
+  "age_max": 60,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "fishermen",
+   "below poverty line households"
+  ],
+  "conditions": [
+   "Must be officially licensed by the respective State or Union Territory",
+   "Must be engaged in full‑time activities at sea",
+   "Must be a member of a Welfare Society, Federation or Cooperative Society"
+  ],
+  "documents": [
+   "Application form",
+   "Photograph of applicant with spouse",
+   "Vessel registration certificate",
+   "Current net license payment receipt",
+   "Professional cum residential certificate",
+   "Ration card copy",
+   "Income certificate",
+   "Photograph"
+  ]
+ },
+ "nyc": {
+  "gender": null,
+  "age_min": 18,
+  "age_max": 29,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "The applicant must have passed Class 10th."
+  ],
+  "documents": [
+   "Applicant’s Photo",
+   "Birth Certificate",
+   "Class 10th Passing Certificate",
+   "Aadhaar",
+   "Caste Certificate of SC / ST / OBC (if applicable)",
+   "Certificates of highest Educational Qualification",
+   "Address proof (Voter ID / Driving License / Passport / RationCard)"
+  ]
+ },
+ "nssw": {
+  "gender": "female",
+  "age_min": null,
+  "age_max": null,
+  "income_max": 300000,
+  "occupations": null,
+  "groups": [
+   "backward classes"
+  ],
+  "conditions": [],
+  "documents": [
+   "Proof of Identity (Aadhaar card)",
+   "Ration Card",
+   "Domicile Certificate",
+   "Caste Certificate (for reserved category)",
+   "Passport size Photograph"
+  ]
+ },
+ "onorc": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [],
+  "documents": [
+   "Ration Card",
+   "Aadhar Card"
+  ]
+ },
+ "pm-poshan": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "The applicant must be a citizen of India.",
+   "The applicant must be studying in Class 1 to Class 8 in a government or government‑aided school."
+  ],
+  "documents": []
+ },
+ "pmsy": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "The applicant must own a property located in a rural inhabited (Abadi) area.",
+   "The applicant must be the legal owner of the property."
+  ],
+  "documents": [
+   "Identity Proof of the Property Owner",
+   "Proof of Ownership of the Property",
+   "Other documents as required by Revenue Officials"
+  ]
+ },
+ "pdunwfs": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be a retired sportsperson who has won medals or participated in specified national or international senior‑category events.",
+   "Applicant must be living in indigent circumstances or have parents in indigent circumstances.",
+   "Coaches, support personnel, and match officials attached to senior‑category national or international events are also eligible if they are indigent."
+  ],
+  "documents": [
+   "Passport Size Photo and Signature",
+   "Proof of Age/DOB",
+   "Proof of Achievements/Participation",
+   "Bank Details",
+   "Mandate Form",
+   "Cancelled Cheque",
+   "Annual Income of the applicant",
+   "Declaration"
+  ]
+ },
+ "pg-igssgc": {
+  "gender": "female",
+  "age_min": null,
+  "age_max": 30,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be the only girl child in the family (no brothers, twins allowed).",
+   "Must have regular, full‑time admission to a first‑year Master’s degree in a recognized university or college.",
+   "Cannot be pursuing the course through distance education mode."
+  ],
+  "documents": [
+   "Aadhaar Card",
+   "Proof of admission to a recognized Master’s degree course",
+   "Joining report (Annexure‑I)",
+   "Affidavit of single girl child status (Annexure‑II)",
+   "Bank Passbook copy",
+   "Birth Certificate or Class 10th Marksheet",
+   "Progress Report after first year (institution)",
+   "Funds Utilization Certificate (institution)"
+  ]
+ },
+ "pgmssurhula": {
+  "gender": null,
+  "age_min": null,
+  "age_max": 30,
+  "income_max": null,
+  "occupations": [
+   "student"
+  ],
+  "groups": [],
+  "conditions": [
+   "Must be a first‑rank (or second‑rank for general courses) holder at undergraduate level with at least 60% marks.",
+   "Must be admitted to a regular, full‑time postgraduate degree (no distance mode) and be ≤30 years old at the time of admission.",
+   "Must submit proof of merit position and admission to the PG course."
+  ],
+  "documents": [
+   "Application in prescribed format",
+   "Attested copy of undergraduate degree",
+   "Matriculation certificate",
+   "Verification certificate from institute for 1st year PG course",
+   "Provisional certificate from university",
+   "Statement of selected students and scholarship receipt",
+   "Progress report after first year",
+   "Utilization certificate"
+  ]
+ },
+ "post-dis": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 250000,
+  "occupations": [
+   "student"
+  ],
+  "groups": [
+   "people with disabilities"
+  ],
+  "conditions": [
+   "Disability percentage must be 40% or above",
+   "Applicant must not be receiving any other government scholarship",
+   "Applicant cannot be the third sibling in the family to receive this scholarship"
+  ],
+  "documents": [
+   "Photograph",
+   "Proof of Age",
+   "Certificate of Disability",
+   "Income Certificate",
+   "Tuition Fee Receipt",
+   "Last Academic Qualification Certificate",
+   "Bank Details"
+  ]
+ },
+ "pomis": {
+  "gender": null,
+  "age_min": 18,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be a citizen of India.",
+   "Applicant must be residing in India."
+  ],
+  "documents": [
+   "Passport",
+   "Voter ID card",
+   "Driving License",
+   "Aadhaar",
+   "Utility bill",
+   "Passport size photograph"
+  ]
+ },
+ "pmay-g": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "scheduled castes",
+   "scheduled tribes",
+   "minority communities",
+   "people with disabilities"
+  ],
+  "conditions": [
+   "Applicant must be a houseless household or living in a kutcha house with zero, one or two rooms.",
+   "Applicant must belong to at least one compulsory inclusion category such as manual scavenger, Primitive Tribal Group, legally released bonded labourer, or be de",
+   "Applicant must be verified through SECC data and approved by the Gram Sabha."
+  ],
+  "documents": [
+   "Aadhaar card (self‑attested)",
+   "Consent letter with thumbprint (if illiterate)",
+   "Job Card (MGNREGA)",
+   "Bank account details (originals and duplicates)",
+   "Swachh Bharat Mission (SBM) number",
+   "Affidavit stating no pucca house ownership"
+  ]
+ },
+ "pmay-u": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 1800000,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "The family must not own a pucca house anywhere in India.",
+   "The family must consist of husband/wife and unmarried children and reside in a covered town/city.",
+   "The family must not have previously availed any government housing scheme."
+  ],
+  "documents": [
+   "Aadhaar Number or Enrolment ID",
+   "Self‑Certificate/Affidavit as Proof of Income",
+   "Identity and Residential Proof (PAN/Voter ID/Driving License)",
+   "Proof of Minority Community (if applicable)",
+   "EWS/LIG/MIG Certificate",
+   "Salary Slips",
+   "IT Return Statements",
+   "Affidavit that the applicant does not own a pucca house"
+  ]
+ },
+ "pmfmpe": {
+  "gender": null,
+  "age_min": 18,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "The applicant must be an individual owner of an unincorporated micro‑food‑processing enterprise employing fewer than 10 workers.",
+   "The applicant must be at least 18 years old and have at least an 8th‑standard education qualification.",
+   "Only one person per family (self, spouse, children) can receive financial assistance."
+  ],
+  "documents": [
+   "PAN Card of all promoters",
+   "Aadhaar copy & photo of all promoters/guarantors",
+   "Utility bill (≤2 months old) or property tax receipt or Ration Card",
+   "Bank statement/passbook for last 6 months",
+   "Highest academic qualification of promoter(s) (optional)",
+   "Sanction letter of active loans (optional)",
+   "Loan statement of active loans (optional)",
+   "Any other supporting document (optional)"
+  ]
+ },
+ "pm-gkay": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "farmer",
+   "other"
+  ],
+  "groups": [
+   "people with disabilities",
+   "scheduled tribes",
+   "below poverty line households"
+  ],
+  "conditions": [
+   "Applicant must belong to Antyodaya Anna Yojana (AAY) or Priority Household (PHH) category",
+   "Household head must be widowed, terminally ill, disabled, aged 60+ or single without family or societal support",
+   "Applicant must be landless labourer, marginal farmer, artisan, tribal household, slum dweller, informal sector worker or BPL HIV‑positive family"
+  ],
+  "documents": [
+   "Ration Card",
+   "Aadhar Card"
+  ]
+ },
+ "pmgkp": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be a healthcare worker (doctor, nurse, paramedic, or support staff) directly involved in COVID‑19 duties.",
+   "Applicant must be a citizen of India.",
+   "Applicant must be registered under a government health program and working in a COVID‑19‑designated hospital or care facility."
+  ],
+  "documents": [
+   "Claim form",
+   "Identity proof of Deceased",
+   "Identity proof of Claimant",
+   "Proof of relationship",
+   "Death Certificate",
+   "Post‑mortem Report",
+   "FIR",
+   "Certificate by Healthcare Institution"
+  ]
+ },
+ "pmgdisha": {
+  "gender": null,
+  "age_min": 14,
+  "age_max": 60,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "scheduled castes",
+   "scheduled tribes",
+   "below poverty line households",
+   "people with disabilities",
+   "minority communities"
+  ],
+  "conditions": [
+   "Applicant must be digitally illiterate",
+   "Only one person per household can be selected and no other family member may be digitally literate",
+   "Applicant must be between 14 and 60 years old"
+  ],
+  "documents": [
+   "Aadhaar Number",
+   "Proof of Age / DOB"
+  ]
+ },
+ "pmjdy": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be an Indian national.",
+   "Minors above ten years must have support from their legal guardians for account administration."
+  ],
+  "documents": [
+   "AADHAAR",
+   "Government ID proof (Voter Card/PAN Card/Ration card)",
+   "Permanent Address proof (Passport/Driving License/Electricity Bill/Telephone Bill/Water Bill)",
+   "Passport size photograph",
+   "Filled and Signed PMJDY Account opening form",
+   "Any other document as notified by the Central Government"
+  ]
+ },
+ "pmkvy-rpl": {
+  "gender": null,
+  "age_min": 18,
+  "age_max": 45,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be between 18 and 45 years of age.",
+   "Applicant must have prior experience in the specific job role as defined by the SSCs.",
+   "Applicant must possess an Aadhaar and an Aadhaar‑linked bank account."
+  ],
+  "documents": [
+   "Aadhaar",
+   "Aadhaar‑linked bank account",
+   "Job‑role specific documents"
+  ]
+ },
+ "pmkvy-stt": {
+  "gender": null,
+  "age_min": 15,
+  "age_max": 45,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be between 15 and 45 years old.",
+   "Applicant must possess an Aadhaar card and an Aadhaar‑linked bank account.",
+   "Applicant must meet the specific criteria for the chosen job role as defined by the awarding body."
+  ],
+  "documents": [
+   "Aadhaar card",
+   "Aadhaar‑linked bank account statement",
+   "Job‑role specific documents"
+  ]
+ },
+ "pmkvy-sp": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "scheduled castes",
+   "scheduled tribes",
+   "people with disabilities",
+   "backward classes"
+  ],
+  "conditions": [
+   "Applicant must belong to a marginalized or vulnerable group recognized by the Government of India",
+   "Applicant must be from a difficult or remote geography such as LWE, aspirational districts, J&K, Ladakh, North East states or island territories",
+   "Applicant must be unable to meet all standard parameters of the Short Term Training guidelines due to special circumstances"
+  ],
+  "documents": [
+   "Job role specific documents"
+  ]
+ },
+ "pm-kisan": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "farmer"
+  ],
+  "groups": [],
+  "conditions": [
+   "Must have cultivable land holding in their name"
+  ],
+  "documents": [
+   "Aadhaar Card",
+   "Landholding papers",
+   "Savings Bank Account"
+  ]
+ },
+ "pmmvy": {
+  "gender": "female",
+  "age_min": 19,
+  "age_max": null,
+  "income_max": 800000,
+  "occupations": null,
+  "groups": [
+   "scheduled castes",
+   "scheduled tribes",
+   "people with disabilities",
+   "below poverty line households",
+   "registered workers"
+  ],
+  "conditions": [
+   "Applicant must be a pregnant woman.",
+   "Benefit is only for the first live birth and must be claimed within 270 days of childbirth.",
+   "Applicant must be employed and experiencing wage loss due to pregnancy."
+  ],
+  "documents": [
+   "Aadhaar card",
+   "Aadhaar mapped bank/post office",
+   "Bank account details",
+   "Eligibility proof",
+   "MCP/RCHI card",
+   "LMP date proof",
+   "ANC date proof",
+   "Child birth certificate"
+  ]
+ },
+ "pmmy": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [],
+  "documents": [
+   "Voter ID Card",
+   "Driving Licence",
+   "PAN Card",
+   "Aadhaar Card",
+   "Passport",
+   "Telephone bill",
+   "Electricity bill",
+   "Bank passbook"
+  ]
+ },
+ "pmuy": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "scheduled castes",
+   "scheduled tribes",
+   "people with disabilities",
+   "ex-servicemen families",
+   "safai karamcharis",
+   "backward classes",
+   "minority communities",
+   "below poverty line households",
+   "registered workers",
+   "fishermen",
+   "weavers and artisans",
+   "faculty members and institutions"
+  ],
+  "conditions": [
+   "Applicant must belong to at least one of the listed beneficiary categories (SC/ST, PMAY, AAY, forest dwellers, MBC, tea/Ex‑Tea Garden tribes, river island resid",
+   "If not falling under the primary categories, the applicant must submit a 14‑point declaration as per the prescribed format.",
+   "Aadhaar can serve as both identity and address proof where applicable."
+  ],
+  "documents": [
+   "Valid Photo ID",
+   "Ration Card or State Government family composition certificate",
+   "Self‑Declaration (Annexure I)",
+   "Proof of Address (Aadhaar)",
+   "Bank Account Number and IFSC",
+   "Aadhaar (optional in Assam and Meghalaya)",
+   "Passport size photograph"
+  ]
+ },
+ "psgs-deg": {
+  "gender": "female",
+  "age_min": null,
+  "age_max": null,
+  "income_max": 800000,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be a girl student.",
+   "Must be pursuing the first year of the degree course or the second year through lateral entry.",
+   "Must belong to one of the specified Union Territories or North Eastern States."
+  ],
+  "documents": [
+   "SSC/10th Certificate",
+   "HSC/12th Certificate",
+   "ITI Certificate",
+   "Diploma Certificate",
+   "Bank Passbook",
+   "Category Certificate",
+   "Aadhaar Card",
+   "Study Certificate"
+  ]
+ },
+ "psgs-dip": {
+  "gender": "female",
+  "age_min": null,
+  "age_max": null,
+  "income_max": 800000,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Applicant must be a girl student.",
+   "Applicant must be pursuing the first year of a diploma course or the second year through lateral entry.",
+   "Applicant must reside in one of the specified Union Territories or North Eastern states."
+  ],
+  "documents": [
+   "SSC/10th Certificate",
+   "HSC/12th Certificate",
+   "ITI Certificate",
+   "Diploma Certificate",
+   "Bank Passbook",
+   "Category Certificate",
+   "Aadhaar Card",
+   "Passport-Size Photo"
+  ]
+ },
+ "pahal-dbtl": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 1000000,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "The applicant must be an LPG user.",
+   "The combined taxable income of the applicant and their spouse must not exceed ₹10,00,000 in the previous financial year."
+  ],
+  "documents": [
+   "Aadhaar letter (Form 1)",
+   "Aadhaar letter with residential proof (Form 2)",
+   "Current refill slip with 17‑digit LPG ID (Form 3)",
+   "Bank passbook front page and cancelled cheque (Form 4)"
+  ]
+ },
+ "pre-st": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 250000,
+  "occupations": [
+   "student"
+  ],
+  "groups": [
+   "scheduled tribes"
+  ],
+  "conditions": [
+   "The applicant must be studying in Class 9th or Class 10th.",
+   "The applicant must not be receiving any other government scholarship."
+  ],
+  "documents": [
+   "Aadhaar Number",
+   "Passport size photograph with signature",
+   "Scheduled Tribe certificate signed by Tehsildar",
+   "Income declaration affidavit or employer income certificate",
+   "Receipt of previous year scholarship (if applicable)"
+  ]
+ },
+ "pre-dis": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 200000,
+  "occupations": [
+   "student"
+  ],
+  "groups": [
+   "people with disabilities"
+  ],
+  "conditions": [
+   "Must be a student in Class 9 or Class 10.",
+   "Must have a disability of at least 40%.",
+   "Parents' annual income must not exceed ₹2 lakh and the applicant must not be receiving any other government scholarship or be the third sibling to receive this "
+  ],
+  "documents": [
+   "Photograph",
+   "Proof of Age",
+   "Certificate of Disability",
+   "Income Certificate",
+   "Tuition Fee Receipt",
+   "Last Academic Qualification Certificate",
+   "Bank Details"
+  ]
+ },
+ "rmewf-education": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "govt"
+  ],
+  "groups": [
+   "ex-servicemen families"
+  ],
+  "conditions": [
+   "Applicant must be an ex‑serviceman of rank Havildar or equivalent and below, or a widow/orphan dependent of such a serviceman.",
+   "The assistance is limited to the first two children, with specific twin provisions allowing up to three children in certain cases.",
+   "The applicant must not be receiving any education allowance or similar benefit from the state or employer."
+  ],
+  "documents": [
+   "Service Document/Discharge Book",
+   "ESM or Widow I‑Card",
+   "Mark‑sheet / School Progress Card",
+   "Part‑II Order naming the child(ren)",
+   "Certificate of no education allowance/grant",
+   "Bank account details (PNB/SBI)",
+   "Aadhaar Card"
+  ]
+ },
+ "rmewf-penury": {
+  "gender": null,
+  "age_min": 65,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "ex-servicemen families"
+  ],
+  "conditions": [
+   "Applicant must be a non‑pensioner ex‑serviceman or his widow.",
+   "Applicant must hold the rank of Havildar/equivalent from the Navy/AF or lower.",
+   "Applicant must be at least 65 years old on 1 April of the financial year, except widows of deceased ESMs already receiving the Penury Grant, for whom the age li"
+  ],
+  "documents": [
+   "Service Document/Discharge Book",
+   "Age proof",
+   "Identity Card of ESM/Widow",
+   "First page of Bank Passbook",
+   "Cancelled cheque",
+   "Aadhar Card",
+   "Certificate of penury"
+  ]
+ },
+ "rmewf": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "govt"
+  ],
+  "groups": [
+   "ex-servicemen families"
+  ],
+  "conditions": [
+   "Applicant must be a non‑pensioner ex‑serviceman of rank Havildar or equivalent and below, or his widow.",
+   "Applicant must be recommended by the respective Zila Sainik Board (ZSB).",
+   "Expenditure must be incurred at recognized government hospitals under CGHS/ECHS."
+  ],
+  "documents": [
+   "Discharge book",
+   "I‑Card issued by ZSB",
+   "Original medical bills",
+   "Hospital discharge summary",
+   "Applicant affidavit stating no other reimbursement",
+   "Bank account number and IFS code"
+  ]
+ },
+ "rmewf-vocational-training": {
+  "gender": "female",
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "ex-servicemen families"
+  ],
+  "conditions": [
+   "Applicant must be the widow of an ex‑serviceman of rank up to Havildar or equivalent.",
+   "Applicant must have successfully completed the vocational training.",
+   "Applicant must be recommended by the respective Zila Sainik Board (ZSB)."
+  ],
+  "documents": [
+   "Service Discharge Certificate/Book",
+   "Widow I‑Card",
+   "Certificate of training completion from institute",
+   "Certificate from ZSWO confirming gainful employment",
+   "Bank account details (PNB/SBI) with IFS code"
+  ]
+ },
+ "rmewf-disabled-child": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "ex-servicemen families"
+  ],
+  "conditions": [
+   "The child must be a legitimate offspring of an ex‑serviceman or widow whose rank is JCO/equivalent or below.",
+   "The child must be 100% disabled and not receiving any other disability benefit.",
+   "The applicant must be recommended by the respective Zila Sainik Board."
+  ],
+  "documents": [
+   "Photocopy of Discharge Book",
+   "Ex‑Servicemen and Dependent Identity Card",
+   "100% disability certificate",
+   "Bank account details (PNB/SBI)"
+  ]
+ },
+ "rgnfscc": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "scheduled castes"
+  ],
+  "conditions": [
+   "Candidate must belong to SC or ST category and have passed a post‑graduate examination",
+   "Candidate must be registered for an M.Phil. or Ph.D. and be pursuing full‑time research without a JRF of UGC‑NET or UGC‑CSIR NET",
+   "Transgender candidates are also eligible"
+  ],
+  "documents": [
+   "Continuation Certificate",
+   "Yearly Progress Report",
+   "Contingency Grant Accounts",
+   "HRA Certificate"
+  ]
+ },
+ "rgisfm": {
+  "gender": null,
+  "age_min": null,
+  "age_max": 50,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "faculty members and institutions"
+  ],
+  "conditions": [
+   "Applicant must be a single girl child.",
+   "Applicant must have at least 10 years of service remaining in the university.",
+   "Applicant must have supervised at least 5 full‑time Ph.D. candidates and completed at least 2 sponsored research projects."
+  ],
+  "documents": [
+   "passport‑size photograph and signature",
+   "research proposal",
+   "abstract",
+   "signed application form",
+   "single girl child affidavit",
+   "research work feedback report"
+  ]
+ },
+ "rescaw": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 90000,
+  "occupations": null,
+  "groups": [
+   "weavers and artisans"
+  ],
+  "conditions": [
+   "Parent must be registered with Handicrafts and Handloom Departments and hold a valid registration card/certificate.",
+   "Applicant must not have availed benefits under Pre‑Matric, Post‑Matric, Prime Minister's Scholarship or any other scheme and must obtain NOC from the Zonal Educ",
+   "Applicant must possess either a BPL/PHH/AAY card, an EWS certificate, or an income certificate showing annual income ≤₹90,000 issued by a 1st Class Magistrate/T"
+  ],
+  "documents": [
+   "Aadhaar Number of Self",
+   "Registration Card/Certificate of the parent",
+   "BPL/PHH/AAY Card or EWS Certificate or Income Certificate (≤₹90,000)",
+   "Proof of Educational Qualification",
+   "Bank Details",
+   "Domicile Certificate"
+  ]
+ },
+ "smile-scholarship": {
+  "gender": "transgender",
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "student"
+  ],
+  "groups": [],
+  "conditions": [
+   "Must possess a Transgender Certificate issued through the National Portal for Transgender Persons of the Ministry of Social Justice & Empowerment.",
+   "Must be an Indian national and not receiving any other central or state government‑funded Pre‑Matric/Post‑Matric Scholarship.",
+   "Must be a regular, full‑time student in a Government‑recognized school or board and submit a certificate if migrated."
+  ],
+  "documents": [
+   "Self‑attested passport‑size photograph",
+   "Transgender Identity Certificate",
+   "Declaration by parents/guardians",
+   "Certificate of previous academic year’s mark sheet attested by the Institute",
+   "Self‑attested copy of Aadhaar Card",
+   "Transfer certificate (if migrated)",
+   "Institute verification form attested by the school/college/institute",
+   "Linked bank account details"
+  ]
+ },
+ "smile-skill-and-training": {
+  "gender": "transgender",
+  "age_min": 18,
+  "age_max": 45,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "people with disabilities"
+  ],
+  "conditions": [
+   "Must hold a valid Transgender Certificate issued by the National Portal for Transgender Persons",
+   "Must not be receiving benefits from any other Centre/State scheme"
+  ],
+  "documents": [
+   "Transgender Identity Certificate issued through National portal"
+  ]
+ },
+ "sjpfsgc": {
+  "gender": "female",
+  "age_min": null,
+  "age_max": 45,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Must be a single girl child of her parents.",
+   "Must be pursuing a full‑time Ph.D. in a recognised university/college/institute.",
+   "Must be registered in a regular, full‑time Ph.D. programme and not in part‑time or distance mode."
+  ],
+  "documents": [
+   "passport‑size photograph and signature",
+   "complete research proposal",
+   "abstract",
+   "signed auto‑generated form",
+   "affidavit proving single girl child status"
+  ]
+ },
+ "sadppfaa": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": 360000,
+  "occupations": null,
+  "groups": [
+   "people with disabilities"
+  ],
+  "conditions": [
+   "Must hold a 40% disability certificate.",
+   "Monthly income from all sources must not exceed Rs.30,000.",
+   "Must not have received similar assistance in the last 3 years (children below 12 years must have at least 1 year of assistance)."
+  ],
+  "documents": [
+   "Passport size photographs",
+   "Copy of disability certificate",
+   "Address proof (Aadhaar/Voter ID/Ration card)",
+   "Copy of income certificate",
+   "Undertaking of no prior assistance",
+   "Aadhaar card"
+  ]
+ },
+ "post-st": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "scheduled tribes"
+  ],
+  "conditions": [
+   "Must be a national of India",
+   "Must belong to a Scheduled Tribe specified for the State/Union Territory of residence",
+   "Must have passed Matriculation or Higher Secondary or any higher examination of a recognized University or Board of Secondary Education"
+  ],
+  "documents": [
+   "application form",
+   "passport‑size photograph",
+   "attested copies of certificates/diplomas/degrees",
+   "caste certificate signed by authorized Revenue Officer",
+   "income declaration affidavit or income certificate"
+  ]
+ },
+ "scss": {
+  "gender": null,
+  "age_min": 50,
+  "age_max": 60,
+  "income_max": null,
+  "occupations": [
+   "other"
+  ],
+  "groups": [],
+  "conditions": [
+   "Must be an Indian citizen",
+   "Must be a senior citizen above 60 years, or a retiree aged 55-60 who has opted for VRS or Superannuation, or a retired defense personnel aged 50-60"
+  ],
+  "documents": [
+   "Aadhaar Card",
+   "Voter ID Card",
+   "PAN Card",
+   "Passport",
+   "Telephone bill",
+   "Electricity bill",
+   "Senior Citizen Card or Birth Certificate",
+   "2 passport-size photographs"
+  ]
+ },
+ "sl": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": [
+   "student"
+  ],
+  "groups": [],
+  "conditions": [
+   "Must be a student who has secured admission in a course run by Industrial Training Institutes (ITIs), Polytechnics, a school recognized by Central or State educ"
+  ],
+  "documents": [
+   "proof of identity",
+   "proof of address",
+   "proof of income (of self or guardian, if available)"
+  ]
+ },
+ "sui": {
+  "gender": "male",
+  "age_min": 18,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "scheduled castes",
+   "scheduled tribes"
+  ],
+  "conditions": [
+   "Applicant must not be in default to any bank or financial institution."
+  ],
+  "documents": [
+   "Proof of Identity",
+   "Proof of Residence",
+   "Proof of Business Address",
+   "Proof of Non-Default",
+   "Memorandum and Articles of Association",
+   "Partnership Deed",
+   "Assets and Liabilities Statement with Income Tax Returns",
+   "Rent Agreement and Pollution Control Clearance"
+  ]
+ },
+ "smaspg": {
+  "gender": "female",
+  "age_min": 18,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "below poverty line households"
+  ],
+  "conditions": [
+   "Must be a holder of AAY or PHH ration card",
+   "Must not have availed the benefit under any other scheme for the same purpose",
+   "Must apply at least one month in advance with proof of marriage, proof of age, ration card copy, and Aadhaar"
+  ],
+  "documents": [
+   "Aadhaar card",
+   "Proof of Marriage",
+   "Proof of Age",
+   "AAY or PHH Ration Card"
+  ]
+ },
+ "suman": {
+  "gender": "female",
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Must be a pregnant woman, a newborn up to 6 months old, or a lactating mother up to 6 months after delivery"
+  ],
+  "documents": [
+   "Identity proof (Aadhaar, PAN, driving license, voter ID, etc.)",
+   "Women's pregnancy details from a concerned hospital",
+   "Address proof (valid passport, Aadhaar, utility bill, property tax bill, telephone bill, etc.)"
+  ]
+ },
+ "sbm-g-i": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "below poverty line households"
+  ],
+  "conditions": [
+   "Applicant must be from a rural household that lacked a toilet before the scheme.",
+   "Applicant must belong to poor, underprivileged, or marginalized sections."
+  ],
+  "documents": [
+   "Aadhaar Card",
+   "Bank Passbook",
+   "Photograph of Constructed Toilet"
+  ]
+ },
+ "sbm-u": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [],
+  "conditions": [
+   "Household must not have an individual household toilet or must have an insanitary toilet."
+  ],
+  "documents": [
+   "Aadhar Linked Transfer of Incentive",
+   "Aadhar Number",
+   "Bank Account Detail - Passbook",
+   "Photograph"
+  ]
+ },
+ "sbm-g-ii": {
+  "gender": null,
+  "age_min": null,
+  "age_max": null,
+  "income_max": null,
+  "occupations": null,
+  "groups": [
+   "below poverty line households",
+   "scheduled castes",
+   "scheduled tribes",
+   "people with disabilities"
+  ],
+  "conditions": [
+   "Households must be in villages that do not have toilets",
+   "Households must not have received any benefit for toilet construction under any other Government programme earlier"
+  ],
+  "documents": [
+   "Aadhar Number",
+   "Bank Account Detail - Passbook",
+   "Photograph of the applicant"
+  ]
+ },
+ "ttr": {
+  "gender": "female",
+  "age_min": 18,
+  "age_max": 35,
+  "income_max": null,
+  "occupations": [
+   "other"
+  ],
+  "groups": [],
+  "conditions": [
+   "Must be a domicile of J&K and registered with Mission Youth, J&K",
+   "Must be unemployed and registered with the District Employment & Counseling Center",
+   "Must not be a defaulter to any bank or financial institution"
+  ],
+  "documents": [
+   "Domicile Certificate",
+   "Ration Card",
+   "Aadhaar Card",
+   "Date of Birth Certificate",
+   "Matriculation Certificate",
+   "Unemployment Certificate (if new business)",
+   "Project report of the activity intended to be financed",
+   "Affidavit of continued trade for at least 5 years or until loan liquidation"
+  ]
+ },
+ "tjhis": {
+  "gender": null,
+  "age_min": 21,
+  "age_max": 65,
+  "income_max": null,
+  "occupations": [
+   "other"
+  ],
+  "groups": [],
+  "conditions": [
+   "The applicant must be a permanent resident of Tripura.",
+   "The applicant must be an accredited working journalist by the state government or by the Press Information Bureau (PIB).",
+   "The applicant must not have been covered under the Ayushman Bharat Scheme or any other Health Insurance Scheme of the Central or State Government."
+  ],
+  "documents": [
+   "Proof of Age / DOB",
+   "Proof of Residence",
+   "Bank Details",
+   "Income Certificate",
+   "Proof reg the health-related situations"
+  ]
+ }
+}

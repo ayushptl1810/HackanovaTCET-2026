@@ -186,5 +186,7 @@ def get_top_schemes(
         results.append(result)
 
     # Rank: confirmed-eligible first, then by score (needs_info below eligible).
-    results.sort(key=lambda r: (r.eligibility != ELIGIBLE, -r.match_score))
+    # Then, among equals, schemes aimed at this person (more rules passed) first.
+    results.sort(key=lambda r: (r.eligibility != ELIGIBLE, -r.match_score,
+                                -sum(x["outcome"] == "pass" for x in r.reasons or [])))
     return results[:limit]
